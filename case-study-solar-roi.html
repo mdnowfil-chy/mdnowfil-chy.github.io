@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar ROI Calculator for Bangladesh | MD NOWFIL CHY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">NOWFIL.</a>
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#work">Case Studies</a></li>
+                <li><a href="index.html#contact" class="btn-small">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Case Study Header -->
+    <header class="cs-header">
+        <div class="container">
+            <span class="client-tag">Product Build</span>
+            <h1>Solar ROI Calculator for Bangladesh</h1>
+            <p class="bio" style="max-width: 600px; margin: 0 auto;">Financial Modelling, JavaScript, Conversion-Focused UX, and Bangladesh-Specific Tariff Logic.</p>
+        </div>
+    </header>
+
+    <!-- Case Study Content -->
+    <main class="cs-content-container">
+        <a href="index.html#work" class="back-link">← Back to Portfolio</a>
+
+        <div class="cs-section">
+            <h2>🔴 The Problem</h2>
+            <p>Rooftop solar is usually sold on panel size and kWh generated. What a factory CFO or a homeowner actually needs to know is simpler: <strong>how much will my electricity bill fall each month, compared with what I invest?</strong><br><br>Generation is not the same as savings. The real figure depends on how much solar power is used on-site versus exported, whether a battery shifts daytime output into the evening, and how the tariff is structured. Bangladesh factories pay a flat-style industrial rate, while households pay a tiered slab rate, so a generic calculator that multiplies kWh by one average price will misstate the return.</p>
+        </div>
+
+        <div class="cs-section">
+            <h2>🟡 The Solution</h2>
+            <p>Built a self-contained web calculator that turns a real electricity bill into a full investment analysis for two audiences.<br><br><strong>Savings Engine, Not a Generation Calculator:</strong> Solar output is split into self-consumed, battery-served and exported energy. Only the units that actually displace grid purchases or earn export credit reduce the bill.<br><strong>Factory and Home/Apartment Tracks:</strong> Factories are billed on a flat tariff. Homes are billed on progressive slabs, calculated month by month, so solar removes the most expensive slab first.<br><strong>Hybrid (Battery) Modelling:</strong> Battery capacity, depth of discharge and round-trip efficiency feed a self-consumption model where midday surplus charges the battery and discharges against evening load.<br><strong>Monthly Savings vs. Investment:</strong> Average monthly bill before and after solar, plus an optional loan (down payment, rate, tenure) so the monthly instalment can be compared directly against monthly savings.<br><strong>Investment Metrics:</strong> Simple ROI, payback, a 25-year cash flow with degradation and tariff escalation, NPV, IRR, and what-if sliders for capacity, tariff and CAPEX.<br><strong>Honest by Design:</strong> Every default is labelled as a placeholder, an analysis-confidence score reflects how much real data was entered, and warnings flag heavy export, long payback, roof limits and net-metering eligibility.</p>
+
+            <!-- Add a screenshot of the results page here once you have one:
+            <img src="solar-roi-results.png" alt="Solar ROI Calculator results dashboard" class="cs-image-full">
+            -->
+
+            <div style="display: flex; gap: 16px; margin-top: 24px; flex-wrap: wrap;">
+                <a href="solar-roi-calculator.html" target="_blank" class="btn-primary">Open the Live Calculator</a>
+                <a href="https://github.com/mdnowfil-chy/mdnowfil-chy.github.io/blob/main/solar-roi-calculator.html" target="_blank" class="btn-secondary">View Source on GitHub</a>
+            </div>
+        </div>
+
+        <div class="cs-section">
+            <h2>🟢 The Results</h2>
+            <p>Delivered a working, deployable tool that answers the monthly-savings question directly and shows its assumptions instead of hiding them.</p>
+
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span class="metric-number">2</span>
+                    <span class="metric-label">Audience Tracks</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">25-Yr</span>
+                    <span class="metric-label">Cash-Flow Model</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">0</span>
+                    <span class="metric-label">External Script Dependencies</span>
+                </div>
+            </div>
+
+            <ul class="results-list" style="margin-top: 24px; font-size: 18px;">
+                <li><strong>Verified Math:</strong> The calculation engine was checked against a hand-worked example (500 kWp system, 24.2% ROI, roughly 4.1-year payback) and the full flow was exercised end to end for the factory, home and hybrid-with-financing paths.</li>
+                <li><strong>Resilient Build:</strong> After a charting library failed to load from a CDN during real-world testing, the charts were rebuilt as inline SVG. The whole tool is now one HTML file with no external scripts, and each results section renders independently so one failure cannot blank the page.</li>
+                <li><strong>Lead-Generation Ready:</strong> The results page includes a report and feasibility-request form, built as a front-end shell that is ready to be wired to a CRM or email service.</li>
+            </ul>
+
+            <p style="margin-top: 24px; color: var(--text-muted); font-size: 15px;">Note: tariff slabs, system costs and net-metering credit rates in the live demo are illustrative placeholders, not quotes. Results are estimates for preliminary analysis, not financial or engineering advice.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MD NOWFIL CHY. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
