@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarROI Bangladesh — Factory, Home &amp; Hybrid Solar ROI Calculator</title>
+<meta name="description" content="Calculate rooftop and hybrid solar savings, ROI, payback and monthly cash flow for factories, homes and commercial apartments in Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --bg:#FAFBF9;
+  --panel:#FFFFFF;
+  --ink:#12201C;
+  --ink-muted:#5C6864;
+  --ink-faint:#8B948F;
+  --line:#DFE3DF;
+  --line-strong:#C4CBC4;
+  --teal-900:#0F2B27;
+  --teal-800:#163B34;
+  --teal-700:#1C4A40;
+  --teal-600:#1F5347;
+  --teal-tint:#EAF1EE;
+  --amber:#E2A238;
+  --amber-dark:#B97F1F;
+  --amber-tint:#FBF1DE;
+  --jade:#2E7A5B;
+  --jade-tint:#E7F3ED;
+  --rust:#A94A2B;
+  --rust-tint:#FBEDE7;
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+  --shadow-1: 0 1px 2px rgba(15,43,39,0.06);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --maxw: 1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:450; margin:0; letter-spacing:-0.01em; color:var(--teal-900);}
+p{margin:0;}
+button{font-family:var(--sans); cursor:pointer;}
+input,select{font-family:var(--sans); font-size:15px;}
+.tnum{font-variant-numeric:tabular-nums;}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--amber-dark); outline-offset:2px;}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+@media (max-width:640px){ .wrap{padding:0 18px;} }
+.hidden{display:none !important;}
+.muted{color:var(--ink-muted);}
+.faint{color:var(--ink-faint); font-size:13px;}
+
+/* ============================= HEADER ============================= */
+header.site{
+  position:sticky; top:0; z-index:40; background:var(--teal-900); color:#fff;
+  border-bottom:1px solid var(--teal-800);
+}
+header.site .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 28px; max-width:var(--maxw); margin:0 auto;}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand svg{flex:none;}
+.brand-name{font-family:var(--serif); font-size:19px; letter-spacing:-0.01em;}
+.brand-name b{font-weight:600;}
+.brand-sub{font-size:11px; color:#B7C7C1; margin-top:1px;}
+.header-actions{display:flex; align-items:center; gap:18px;}
+.link-ghost{background:none;border:none;color:#D8E5E0;font-size:13.5px;padding:8px 4px;border-bottom:1px solid transparent;}
+.link-ghost:hover{color:#fff; border-color:#5B7A70;}
+
+/* ============================= BUTTONS ============================= */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px 22px; border-radius:var(--radius-s); font-size:15px; font-weight:600;
+  border:1px solid transparent; transition:background .15s, border-color .15s, color .15s;
+}
+.btn-primary{background:var(--amber); color:#241A05;}
+.btn-primary:hover{background:var(--amber-dark); color:#fff;}
+.btn-secondary{background:transparent; border-color:var(--line-strong); color:var(--teal-900);}
+.btn-secondary:hover{border-color:var(--teal-600); background:var(--teal-tint);}
+.btn-dark{background:var(--teal-900); color:#fff;}
+.btn-dark:hover{background:var(--teal-700);}
+.btn-sm{padding:9px 15px; font-size:13.5px;}
+.btn[disabled]{opacity:.45; cursor:not-allowed;}
+.btn-full{width:100%;}
+
+/* ============================= LANDING ============================= */
+#landing .hero{
+  background:linear-gradient(180deg, var(--teal-900) 0%, var(--teal-800) 100%);
+  color:#fff; padding:76px 0 64px;
+}
+#landing .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;}
+@media (max-width:900px){ #landing .hero .wrap{grid-template-columns:1fr;} }
+.eyebrow-line{display:flex;align-items:center;gap:10px;color:#9FC2B4;font-size:13.5px;margin-bottom:18px;}
+.eyebrow-line span.dot{width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block;}
+h1.hero-headline{font-size:44px; line-height:1.08; color:#fff; font-weight:450; max-width:640px;}
+h1.hero-headline em{font-style:italic; color:var(--amber);}
+.hero-sub{margin-top:20px; font-size:17px; color:#CFE0D9; max-width:520px; line-height:1.6;}
+.hero-cta-row{margin-top:32px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.hero-note{font-size:13px; color:#8FAAA0;}
+.hero-figure{background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-l); padding:26px;}
+.hero-figure .stat{display:flex; justify-content:space-between; align-items:baseline; padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.1);}
+.hero-figure .stat:last-child{border-bottom:none;}
+.hero-figure .stat .k{font-size:13px; color:#AFC7BF;}
+.hero-figure .stat .v{font-family:var(--serif); font-size:23px; color:#fff;}
+.hero-figure .stat .v small{font-size:13px; color:#9FC2B4; font-family:var(--sans);}
+
+.value-cards{padding:52px 0; background:var(--panel); border-bottom:1px solid var(--line);}
+.value-cards .wrap{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden;}
+@media (max-width:760px){ .value-cards .wrap{grid-template-columns:1fr;} }
+.value-card{background:var(--panel); padding:26px 24px;}
+.value-card .label{font-size:13px; color:var(--ink-muted);}
+.value-card .big{font-family:var(--serif); font-size:27px; margin-top:6px; color:var(--teal-900);}
+
+.how-it-works{padding:60px 0 72px;}
+.how-it-works h2{font-size:26px; margin-bottom:30px;}
+.steps-row{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+@media (max-width:760px){ .steps-row{grid-template-columns:1fr;} }
+.step-tile .num{font-family:var(--serif); font-size:15px; color:var(--amber-dark); border:1px solid var(--amber); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+.step-tile h3{font-size:17px; margin-bottom:6px;}
+.step-tile p{color:var(--ink-muted); font-size:14.5px; line-height:1.55;}
+
+footer.site-footer{padding:26px 0 46px; text-align:center;}
+footer.site-footer p{color:var(--ink-faint); font-size:12.5px; max-width:640px; margin:0 auto; line-height:1.6;}
+
+/* ============================= EXPLAINER / GUIDE ============================= */
+.explainer{background:var(--teal-tint); padding:64px 0 68px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.explainer .wrap{max-width:820px;}
+.explainer h2{font-size:27px; max-width:680px;}
+.explainer .lede{margin-top:14px; font-size:15.5px; color:var(--teal-800); line-height:1.65; max-width:680px;}
+.explainer .qa{margin-top:36px; display:flex; flex-direction:column; gap:26px;}
+.explainer .qa-item h3{font-size:16.5px; color:var(--teal-900); font-weight:600; font-family:var(--sans);}
+.explainer .qa-item p{margin-top:8px; font-size:14.5px; color:var(--ink-muted); line-height:1.7;}
+.explainer .qa-item.highlight{background:#fff; border:1px solid #CBE0D8; border-radius:var(--radius-m); padding:20px 22px;}
+.explainer .qa-item.highlight h3{color:var(--teal-900);}
+
+/* ============================= SEGMENT PICKER ============================= */
+.seg-picker{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:8px;}
+@media (max-width:640px){ .seg-picker{grid-template-columns:1fr;} }
+.seg-card{border:1.5px solid var(--line); border-radius:var(--radius-m); padding:18px 20px; cursor:pointer; background:#fff; text-align:left;}
+.seg-card:hover{border-color:var(--teal-600);}
+.seg-card.selected{border-color:var(--amber); background:var(--amber-tint);}
+.seg-card .stitle{font-weight:600; color:var(--teal-900); font-size:15px;}
+.seg-card .sdesc{font-size:12.5px; color:var(--ink-muted); margin-top:4px; line-height:1.5;}
+.only-home, .only-factory{transition:none;}
+
+/* ============================= MONTHLY / FINANCING ============================= */
+.monthly-banner{background:var(--teal-900); color:#fff; border-radius:var(--radius-m); padding:24px 28px; margin-top:24px;}
+.monthly-banner .mb-row{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.12);}
+.monthly-banner .mb-row:last-child{border-bottom:none;}
+.monthly-banner .mb-label{font-size:13.5px; color:#B7C7C1;}
+.monthly-banner .mb-value{font-family:var(--serif); font-size:20px; color:#fff;}
+.monthly-banner .mb-value.pos{color:#7FD1A6;}
+.monthly-banner .mb-value.neg{color:#F0A98A;}
+.monthly-banner .mb-note{margin-top:14px; font-size:13px; color:#AFC7BF; line-height:1.6;}
+
+/* ============================= WIZARD ============================= */
+#wizard{padding:40px 0 90px;}
+.progress-rail{display:flex; align-items:flex-start; gap:0; margin-bottom:40px; overflow-x:auto;}
+.progress-step{flex:1; min-width:110px; position:relative; padding-right:14px;}
+.progress-step .line{height:3px; background:var(--line); border-radius:2px; margin-bottom:10px;}
+.progress-step.done .line, .progress-step.active .line{background:var(--amber);}
+.progress-step .plabel{font-size:12.5px; color:var(--ink-faint); display:flex; align-items:center; gap:6px;}
+.progress-step.active .plabel{color:var(--teal-900); font-weight:600;}
+.progress-step.done .plabel{color:var(--teal-600);}
+.progress-step .pnum{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:10.5px;flex:none;}
+.progress-step.active .pnum{border-color:var(--amber); background:var(--amber); color:#241A05;}
+.progress-step.done .pnum{border-color:var(--jade); background:var(--jade); color:#fff;}
+
+.wizard-panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-l); padding:38px 40px;}
+@media (max-width:640px){ .wizard-panel{padding:26px 20px;} }
+.wizard-panel h2{font-size:24px;}
+.wizard-panel .step-intro{color:var(--ink-muted); font-size:14.5px; margin-top:6px; max-width:560px;}
+
+.field-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px 24px; margin-top:28px;}
+@media (max-width:640px){ .field-grid{grid-template-columns:1fr;} }
+.field-grid.cols-3{grid-template-columns:repeat(3,1fr);}
+@media (max-width:760px){ .field-grid.cols-3{grid-template-columns:1fr 1fr;} }
+.field{display:flex; flex-direction:column; gap:6px;}
+.field.span-2{grid-column:span 2;}
+@media (max-width:640px){ .field.span-2{grid-column:span 1;} }
+.field label{font-size:13px; font-weight:600; color:var(--teal-800); display:flex; align-items:center; gap:6px;}
+.field .hint{font-size:12px; color:var(--ink-faint);}
+.field input[type=text], .field input[type=number], .field select{
+  padding:11px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-s); background:#fff; color:var(--ink);
+}
+.field input:focus, .field select:focus{border-color:var(--teal-600);}
+.input-suffix{position:relative;}
+.input-suffix input{width:100%; padding-right:52px;}
+.input-suffix .suf{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; color:var(--ink-faint);}
+.tagline-badge{font-size:10.5px; padding:2px 7px; border-radius:20px; font-weight:600; letter-spacing:.01em;}
+.tagline-badge.default{background:var(--amber-tint); color:var(--amber-dark);}
+.tagline-badge.user{background:var(--jade-tint); color:var(--jade);}
+
+.segmented{display:flex; border:1px solid var(--line-strong); border-radius:var(--radius-s); overflow:hidden; width:fit-content;}
+.segmented button{border:none; background:#fff; padding:9px 16px; font-size:13.5px; color:var(--ink-muted); border-right:1px solid var(--line-strong);}
+.segmented button:last-child{border-right:none;}
+.segmented button.on{background:var(--teal-900); color:#fff;}
+
+.advanced-toggle{margin-top:24px; border-top:1px dashed var(--line); padding-top:16px;}
+.advanced-toggle > summary{cursor:pointer; font-size:13.5px; font-weight:600; color:var(--teal-700); list-style:none; display:flex; align-items:center; gap:6px;}
+.advanced-toggle > summary::-webkit-details-marker{display:none;}
+.advanced-toggle > summary:before{content:'▸'; font-size:11px; color:var(--amber-dark);}
+.advanced-toggle[open] > summary:before{content:'▾';}
+.advanced-body{margin-top:16px;}
+
+.wizard-nav{display:flex; justify-content:space-between; align-items:center; margin-top:34px;}
+
+.recommend-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px;}
+@media (max-width:760px){ .recommend-cards{grid-template-columns:1fr;} }
+.rec-card{border:1.5px solid var(--line); border-radius:var(--radius-m); padding:20px; cursor:pointer; background:#fff; text-align:left;}
+.rec-card:hover{border-color:var(--teal-600);}
+.rec-card.selected{border-color:var(--amber); background:var(--amber-tint);}
+.rec-card .tag{font-size:11px; color:var(--ink-faint); text-transform:none;}
+.rec-card .kwp{font-family:var(--serif); font-size:26px; margin-top:6px;}
+.rec-card p{font-size:12.5px; color:var(--ink-muted); margin-top:8px; line-height:1.5;}
+
+.slider-row{display:flex; align-items:center; gap:16px;}
+.slider-row input[type=range]{flex:1; accent-color:var(--teal-600);}
+.slider-row .slider-val{font-family:var(--serif); font-size:17px; width:64px; text-align:right;}
+
+.hybrid-box{border:1.5px dashed var(--line-strong); border-radius:var(--radius-m); padding:20px 22px; margin-top:22px; background:#FCFDFC;}
+.hybrid-box h4{font-size:14px; font-family:var(--sans); font-weight:600; color:var(--teal-800); margin-bottom:14px;}
+.warn-box{display:flex; gap:12px; padding:14px 16px; border-radius:var(--radius-s); font-size:13.5px; line-height:1.55; margin-top:10px;}
+.warn-box.rust{background:var(--rust-tint); color:#7A3A22; border:1px solid #EBC9BA;}
+.warn-box.amber{background:var(--amber-tint); color:#7A5714; border:1px solid #EFD9A8;}
+.warn-box .wtitle{font-weight:700; margin-bottom:2px;}
+
+/* ============================= RESULTS ============================= */
+#results{padding:0 0 100px;}
+.results-hero{background:linear-gradient(180deg,var(--teal-900),var(--teal-800)); color:#fff; padding:52px 0 40px;}
+.results-hero .kicker{color:#9FC2B4; font-size:13.5px; margin-bottom:10px;}
+.results-hero h2{color:#fff; font-size:32px; max-width:680px;}
+.results-hero .sysline{margin-top:14px; font-size:15px; color:#D8E5E0;}
+.results-hero .sysline b{color:var(--amber); font-family:var(--serif); font-size:20px; font-weight:450;}
+
+.kpi-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden; margin-top:-30px; position:relative; z-index:2;}
+@media (max-width:1080px){ .kpi-grid{grid-template-columns:repeat(4,1fr);} }
+@media (max-width:960px){ .kpi-grid{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:560px){ .kpi-grid{grid-template-columns:repeat(2,1fr);} }
+.kpi{background:#fff; padding:18px 16px;}
+.kpi .k{font-size:11.5px; color:var(--ink-muted); line-height:1.3;}
+.kpi .v{font-family:var(--serif); font-size:21px; margin-top:8px; color:var(--teal-900);}
+.kpi .v.pos{color:var(--jade);}
+
+.section-block{padding:52px 0; border-bottom:1px solid var(--line);}
+.section-block h3{font-size:21px;}
+.section-block .section-sub{color:var(--ink-muted); font-size:14px; margin-top:6px; max-width:600px;}
+
+.savings-banner{background:var(--jade-tint); border:1px solid #BFE0CD; border-radius:var(--radius-m); padding:24px 28px; margin-top:24px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;}
+.savings-banner .big{font-family:var(--serif); font-size:30px; color:var(--jade);}
+
+table.compare{width:100%; border-collapse:collapse; margin-top:22px; font-size:14.5px;}
+table.compare th, table.compare td{padding:11px 14px; text-align:right; border-bottom:1px solid var(--line);}
+table.compare th:first-child, table.compare td:first-child{text-align:left; color:var(--ink-muted); font-weight:500;}
+table.compare thead th{color:var(--teal-800); font-size:12.5px; text-transform:none; border-bottom:1.5px solid var(--line-strong);}
+table.compare td.delta{color:var(--jade); font-weight:600;}
+
+.chart-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius-m); padding:22px; margin-top:22px;}
+.svgchart{width:100%;}
+.svgchart svg{width:100%; height:auto; display:block;}
+.svgchart .chart-legend{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:12px; font-size:12px; color:var(--ink-muted);}
+.svgchart .chart-legend .li{display:inline-flex; align-items:center; gap:6px;}
+.svgchart .chart-legend .sw{width:12px; height:10px; border-radius:2px; display:inline-block;}
+.svgchart .chart-legend .sw.line{height:2px; margin-top:4px;}
+
+.flow-viz{margin-top:24px; display:flex; flex-direction:column; gap:18px;}
+.flow-row .flabel{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
+.flow-row .flabel .fname{color:var(--ink-muted);}
+.flow-row .flabel .fval{font-weight:600; color:var(--teal-900);}
+.flow-bar{height:26px; border-radius:6px; overflow:hidden; display:flex; background:var(--line);}
+.flow-seg{height:100%; display:flex; align-items:center; padding-left:10px; font-size:11px; color:#fff; white-space:nowrap; overflow:hidden;}
+.flow-seg.self{background:var(--teal-600);}
+.flow-seg.export{background:var(--amber);color:#241A05;}
+.flow-seg.battery{background:#4C7A9E; color:#fff;}
+.flow-seg.grid{background:#B8C1BC; color:#33403A;}
+
+.whatif-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:24px; align-items:start;}
+@media (max-width:860px){ .whatif-grid{grid-template-columns:1fr;} }
+.whatif-controls .field{margin-bottom:20px;}
+.whatif-kpis{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden;}
+.whatif-kpis .kpi{padding:16px;}
+
+.assumptions-list{margin-top:22px; border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden;}
+.assum-row{display:flex; justify-content:space-between; align-items:center; padding:12px 18px; font-size:13.5px; border-bottom:1px solid var(--line);}
+.assum-row:last-child{border-bottom:none;}
+.assum-row:nth-child(odd){background:#FCFDFC;}
+.assum-row .an{color:var(--ink-muted);}
+.assum-row .av{display:flex; align-items:center; gap:8px; font-weight:600;}
+
+.recommend-text{background:var(--teal-tint); border:1px solid #CBE0D8; border-radius:var(--radius-m); padding:24px 26px; margin-top:22px; font-size:14.5px; line-height:1.7; color:var(--teal-900);}
+.recommend-text b{color:var(--teal-900);}
+
+.confidence-badge{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:20px; font-size:13px; font-weight:600; margin-top:22px;}
+.confidence-badge.High{background:var(--jade-tint); color:var(--jade);}
+.confidence-badge.Medium{background:var(--amber-tint); color:var(--amber-dark);}
+.confidence-badge.Low{background:var(--rust-tint); color:var(--rust);}
+.confidence-list{margin-top:12px; font-size:13px; color:var(--ink-muted); line-height:1.9;}
+.confidence-list .yes{color:var(--jade);}
+.confidence-list .no{color:var(--ink-faint);}
+
+.disclaimer-box{background:#F3F4F1; border:1px solid var(--line); border-radius:var(--radius-m); padding:22px 26px; font-size:13px; color:var(--ink-muted); line-height:1.7;}
+
+.cta-row{display:flex; gap:16px; margin-top:26px; flex-wrap:wrap;}
+
+.lead-form{background:var(--teal-900); color:#fff; border-radius:var(--radius-l); padding:36px 40px; margin-top:0;}
+.lead-form h3{color:#fff; font-size:22px;}
+.lead-form p.sub{color:#CFE0D9; font-size:14px; margin-top:8px; max-width:520px;}
+.lead-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px;}
+@media (max-width:640px){ .lead-grid{grid-template-columns:1fr;} }
+.lead-grid input{padding:12px 13px; border-radius:var(--radius-s); border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.06); color:#fff; font-size:14.5px;}
+.lead-grid input::placeholder{color:#8FAAA0;}
+.lead-thanks{padding:20px 0; font-size:15px; color:var(--amber);}
+
+/* Warnings list on results */
+.warnings-list{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+
+@media print{
+  header.site, #landing, .wizard-nav, .whatif-controls, .lead-form, .cta-row, .progress-rail{display:none !important;}
+  #wizard{display:none !important;}
+  body{background:#fff;}
+  .results-hero{background:#fff; color:var(--ink); padding:10px 0;}
+  .results-hero h2, .results-hero .sysline{color:var(--ink);}
+  .kpi-grid{margin-top:16px;}
+  .section-block{break-inside:avoid; padding:24px 0;}
+  .chart-card{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="18" width="26" height="3" rx="1" fill="#B7C7C1"/>
+        <path d="M6 18L15 8L24 18" stroke="#E2A238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="15" cy="5" r="2" fill="#E2A238"/>
+      </svg>
+      <div>
+        <div class="brand-name"><b>SolarROI</b> Bangladesh</div>
+        <div class="brand-sub">Solar &amp; hybrid-solar investment analysis for factories, homes &amp; apartments</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="link-ghost" id="btnAssumptions">Assumptions layer</button>
+      <button class="link-ghost hidden" id="btnRestart">Start over</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================= LANDING ============================= -->
+<section id="landing">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow-line"><span class="dot"></span> Built for factories, homes &amp; commercial apartments in Bangladesh</div>
+        <h1 class="hero-headline">How much can your factory, home or apartment <em>actually save</em> with rooftop — or hybrid — solar?</h1>
+        <p class="hero-sub">Turn your electricity bill into a full investment analysis — system size, monthly &amp; annual savings, ROI, payback, NPV and 25-year returns — for a grid-tied or battery-backed hybrid system, in about five minutes.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="btnStart">Calculate My Solar Savings</button>
+          <span class="hero-note">No signup needed to see your numbers</span>
+        </div>
+      </div>
+      <div class="hero-figure" id="heroFigure">
+        <div class="stat"><span class="k">Typical profile</span><span class="v" style="font-size:14px;color:#CFE0D9;">Textile / RMG, HT connection</span></div>
+        <div class="stat"><span class="k">Monthly savings</span><span class="v">৳6.3 lakh <small>illustrative</small></span></div>
+        <div class="stat"><span class="k">Payback period</span><span class="v">4.1 <small>years</small></span></div>
+        <div class="stat"><span class="k">Simple ROI</span><span class="v">24.2 <small>%</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="value-cards">
+    <div class="wrap">
+      <div class="value-card"><div class="label">What you'll see</div><div class="big">Annual Savings</div></div>
+      <div class="value-card"><div class="label">What you'll see</div><div class="big">Payback Period</div></div>
+      <div class="value-card"><div class="label">What you'll see</div><div class="big">25-Year Financial Benefit</div></div>
+    </div>
+  </div>
+
+  <div class="how-it-works">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps-row">
+        <div class="step-tile"><div class="num">1</div><h3>Enter your electricity data</h3><p>Your average monthly bill, consumption and tariff — from what's already on your bill.</p></div>
+        <div class="step-tile"><div class="num">2</div><h3>Model your solar system</h3><p>Roof or balcony area, operating hours and a recommended capacity — with an optional battery for a hybrid system — sized to your actual load.</p></div>
+        <div class="step-tile"><div class="num">3</div><h3>See your real financial potential</h3><p>Savings, ROI, payback, NPV and IRR — with the assumptions shown, not hidden.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="explainer">
+    <div class="wrap">
+      <h2>How to calculate rooftop &amp; hybrid solar ROI for your home or commercial apartment in Bangladesh</h2>
+      <p class="lede">A hybrid system pairs solar panels with a battery, so it isn't just about how many units you generate — it's about how many of those units you actually use instead of buying from the grid, either straight away or later from the battery. Here's the short version of how that turns into a taka figure.</p>
+      <div class="qa">
+        <div class="qa-item highlight">
+          <h3>"How much money will the hybrid solar system actually save me every month compared with what I invest?"</h3>
+          <p>Two numbers, side by side: your average monthly bill saving, and either your one-time investment divided into a monthly payback figure, or — if you're financing it — your monthly loan payment. Run the calculator below and the Results page opens directly on a "Monthly view" with both, so you can see from month one whether the system is cash-flow positive or whether you're paying a net amount during the loan term before it turns into pure savings.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why "hybrid" changes the math</h3>
+          <p>A grid-tied-only system can only offset load while the sun is up, and sends the rest to the grid under net metering. A hybrid system adds a battery, so midday solar you're not using gets stored and drawn down in the evening — the time most homes and apartments actually use the most electricity (lights, fans, AC, TV). That typically raises how much of your own generation you use directly, which is the part of the savings math that's most reliably yours.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why your bill isn't a single "rate per unit"</h3>
+          <p>Bangladeshi residential electricity is billed in slabs, not a flat rate — a household using 50 units a month pays a very different per-unit rate than one using 500. That means solar savings on a home bill aren't just "units saved × average rate": cutting your grid units first reduces the units in your <em>most expensive</em> slab. This calculator applies the actual tiered structure rather than a single blended rate for the residential and apartment path.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What "compared with what I invest" means here</h3>
+          <p>The calculator shows this two ways: as a simple cash purchase (total system cost ÷ monthly savings = months to break even), and — if you tell it you're financing the system — as a direct comparison between your monthly bill savings and your monthly EMI, so you can see the actual net monthly cash impact rather than just an annual ROI percentage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= WIZARD ============================= -->
+<main id="wizard" class="hidden">
+  <div class="wrap">
+    <div class="progress-rail" id="progressRail"></div>
+
+    <!-- STEP 1 : PROPERTY -->
+    <section class="wizard-panel step-panel" data-step="1">
+      <h2 id="step1Title">Factory information</h2>
+      <p class="step-intro" id="step1Intro">Tell us about the facility. This shapes the load assumptions used later — you can leave anything unsure at its default.</p>
+
+      <div class="seg-picker" id="segPicker">
+        <button type="button" class="seg-card selected" data-segment="factory">
+          <div class="stitle">Factory / industrial facility</div>
+          <div class="sdesc">Large rooftop, industrial or commercial tariff, own roof access.</div>
+        </button>
+        <button type="button" class="seg-card" data-segment="home">
+          <div class="stitle">Home or apartment</div>
+          <div class="sdesc">House, individual apartment, or a shared apartment/commercial building roof.</div>
+        </button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field"><label id="f_name_label">Factory name</label><input type="text" id="f_name" placeholder="e.g. Meridian Textiles Ltd."></div>
+        <div class="field"><label>Location / division</label>
+          <select id="f_division"><option>Dhaka</option><option>Chattogram</option><option>Gazipur</option><option>Narayanganj</option><option>Khulna</option><option>Rajshahi</option><option>Sylhet</option><option>Other</option></select>
+        </div>
+
+        <div class="field only-factory"><label>Industry type</label>
+          <select id="f_industry"><option value="Garments">Garments</option><option value="Textile">Textile</option><option value="Food processing">Food processing</option><option value="Pharmaceutical">Pharmaceutical</option><option value="Plastic">Plastic</option><option value="Steel">Steel</option><option value="Cement">Cement</option><option value="Ceramic">Ceramic</option><option value="Leather">Leather</option><option value="Cold storage">Cold storage</option><option value="Electronics">Electronics</option><option value="Packaging">Packaging</option><option value="Chemical">Chemical</option><option value="Warehouse">Warehouse</option><option value="Other">Other</option></select>
+        </div>
+        <div class="field only-home hidden"><label>Property type</label>
+          <select id="h_property_type"><option value="house">Independent house / villa</option><option value="apartment_unit">Individual apartment unit</option><option value="apartment_building">Apartment / commercial building (shared roof)</option></select>
+        </div>
+
+        <div class="field"><label>Utility / provider</label>
+          <select id="f_utility"><option>DESCO</option><option>DPDC</option><option>NESCO</option><option>BPDB</option><option>WZPDCL</option><option>BREB (Palli Bidyut)</option></select>
+        </div>
+
+        <div class="field only-factory"><label>Tariff category</label>
+          <select id="f_tariff_cat"><option value="MT">Medium Tension (MT) — Industrial</option><option value="HT">High Tension (HT) — Industrial</option><option value="LT">Low Tension (LT) — Small industry</option></select>
+        </div>
+        <div class="field only-home hidden"><label>Connection type</label>
+          <select id="h_connection"><option value="single">Single-phase (typical home)</option><option value="three">Three-phase</option></select>
+        </div>
+
+        <div class="field only-factory"><label>Voltage level</label>
+          <select id="f_voltage"><option>11 kV</option><option>33 kV</option><option>400 V</option></select>
+        </div>
+        <div class="field only-home hidden"><label>Units in building <span class="hint">1 if a single home/apartment</span></label><input type="number" id="h_units" value="1" min="1"></div>
+
+        <div class="field only-factory"><label>Shift pattern</label>
+          <select id="f_shift"><option value="day">Day shift only</option><option value="both" selected>Day + night shift</option><option value="night">Night shift only</option><option value="24h">Continuous / 24-hour</option></select>
+        </div>
+        <div class="field only-home hidden"><label>Typical daytime occupancy</label>
+          <select id="h_occupancy"><option value="out">Mostly out during the day</option><option value="mixed" selected>Mixed / partly home</option><option value="home">Home most of the day</option></select>
+        </div>
+
+        <div class="field only-factory"><label>Operating days / month</label><input type="number" id="f_op_days" value="26" min="1" max="31"></div>
+        <div class="field only-factory"><label>Operating hours / day</label><input type="number" id="f_op_hours" value="16" min="1" max="24"></div>
+
+        <div class="field"><label id="roof_type_label">Roof type</label>
+          <select id="f_roof_type"><option>RCC flat roof</option><option>Metal / tin shed (trapezoidal)</option><option>North-south sloped</option><option>Mixed</option></select>
+        </div>
+        <div class="field"><label>Roof shading level</label>
+          <select id="f_shading"><option value="0">None — fully open roof</option><option value="5">Light — occasional obstruction</option><option value="12">Moderate — nearby structures</option><option value="20">Heavy — significant shading</option></select>
+        </div>
+        <div class="field"><label id="roof_area_label">Available roof area <span class="hint">total, before usable %</span></label><div class="input-suffix"><input type="number" id="f_roof_area" placeholder="e.g. 4500"><span class="suf">m²</span></div></div>
+        <div class="field"><label id="usable_pct_label">Usable roof area <span class="hint">after obstructions, walkways</span></label><div class="input-suffix"><input type="number" id="f_usable_pct" value="75"><span class="suf">%</span></div></div>
+        <div class="field only-home hidden"><label>Your share of the roof <span class="hint">if roof is shared across units</span></label><div class="input-suffix"><input type="number" id="h_roof_share_pct" value="100"><span class="suf">%</span></div></div>
+      </div>
+      <div class="wizard-nav"><span></span><button class="btn btn-primary" data-next="2">Continue to electricity bill</button></div>
+    </section>
+
+    <!-- STEP 2 : ELECTRICITY -->
+    <section class="wizard-panel step-panel hidden" data-step="2">
+      <h2 id="step2Title">Electricity bill</h2>
+      <p class="step-intro">Enter figures from an actual recent bill for the most reliable estimate. If you're not sure, defaults are shown — replace them when you can.</p>
+      <div class="field-grid cols-3">
+        <div class="field"><label>Avg. monthly electricity bill <span class="tagline-badge default" id="tag_bill">default</span></label><div class="input-suffix"><input type="number" id="e_bill" placeholder="e.g. 950000"><span class="suf">৳/mo</span></div></div>
+        <div class="field"><label>Avg. monthly consumption <span class="tagline-badge default" id="tag_kwh">default</span></label><div class="input-suffix"><input type="number" id="e_kwh" placeholder="e.g. 85000"><span class="suf">kWh</span></div></div>
+        <div class="field only-factory"><label>Avg. monthly demand</label><div class="input-suffix"><input type="number" id="e_kw" placeholder="e.g. 480"><span class="suf">kW</span></div></div>
+        <div class="field only-factory" id="tariffFieldWrap"><label>Average energy tariff <span class="tagline-badge default" id="tag_tariff">default</span></label><div class="input-suffix"><input type="number" step="0.01" id="e_tariff" value="11.50"><span class="suf">৳/kWh</span></div></div>
+        <div class="field only-home hidden span-2" id="slabNote"><label>Tariff basis</label><p class="hint" style="font-size:12.5px;line-height:1.6;">Residential bills use Bangladesh's tiered slab rates (higher rate the more you use), not a single ৳/kWh figure — the calculator applies the slab table automatically from your monthly units below.</p></div>
+      </div>
+      <details class="advanced-toggle">
+        <summary id="advBillingSummary">Advanced billing details (demand charge, fixed charges, VAT)</summary>
+        <div class="advanced-body field-grid cols-3">
+          <div class="field only-factory"><label>Demand charge</label><div class="input-suffix"><input type="number" id="e_demand_charge" value="0"><span class="suf">৳/kW/mo</span></div></div>
+          <div class="field"><label id="fixedChargeLabel">Fixed monthly charge</label><div class="input-suffix"><input type="number" id="e_fixed" value="0"><span class="suf">৳/mo</span></div></div>
+          <div class="field"><label>VAT</label><div class="input-suffix"><input type="number" id="e_vat" value="5"><span class="suf">%</span></div></div>
+        </div>
+      </details>
+      <div class="warn-box amber" style="margin-top:22px;" id="tariffWarnBox">
+        <div>⚠</div>
+        <div><div class="wtitle" id="tariffWarnTitle">Tariff assumptions are illustrative</div><span id="tariffWarnBody">Confirm your exact applicable tariff, demand charge and VAT treatment with your utility bill before making an investment decision.</span></div>
+      </div>
+      <div class="wizard-nav"><button class="btn btn-secondary" data-back="1">Back</button><button class="btn btn-primary" data-next="3">Continue to solar system</button></div>
+    </section>
+
+    <!-- STEP 3 : SOLAR -->
+    <section class="wizard-panel step-panel hidden" data-step="3">
+      <h2>Solar system</h2>
+      <p class="step-intro" id="step3Intro">We'll size the system from your roof and your factory's daytime load. Pick a recommendation or enter your own capacity.</p>
+
+      <div class="field">
+        <label>System type</label>
+        <div class="segmented" id="systemTypeToggle">
+          <button type="button" class="on" data-systype="gridtied">Grid-tied only</button>
+          <button type="button" data-systype="hybrid">Hybrid (with battery)</button>
+        </div>
+      </div>
+
+      <div class="field-grid" style="margin-top:22px;">
+        <div class="field"><label>Estimated daytime share of consumption <span class="hint">% of electricity used 6am–6pm</span></label>
+          <div class="slider-row"><input type="range" id="s_daytime" min="15" max="95" value="60"><span class="slider-val" id="s_daytime_val">60%</span></div>
+        </div>
+        <div class="field"><label>Solar specific yield <span class="tagline-badge default">default</span></label><div class="input-suffix"><input type="number" id="s_yield" value="1450"><span class="suf">kWh/kWp/yr</span></div>
+          <span class="hint">Effective net annual yield for a well-oriented Bangladesh rooftop. Replace with a site-specific solar assessment for higher accuracy.</span>
+        </div>
+        <div class="field"><label><input type="checkbox" id="s_site_assessment"> This yield is from an actual site-specific solar assessment</label></div>
+      </div>
+
+      <div class="hybrid-box hidden" id="batteryFields">
+        <h4>Battery (hybrid) parameters</h4>
+        <div class="field-grid cols-3">
+          <div class="field"><label>Battery capacity</label><div class="input-suffix"><input type="number" id="b_capacity" value="10"><span class="suf">kWh</span></div></div>
+          <div class="field"><label>Depth of discharge <span class="tagline-badge default">default</span></label><div class="input-suffix"><input type="number" id="b_dod" value="90"><span class="suf">%</span></div></div>
+          <div class="field"><label>Round-trip efficiency <span class="tagline-badge default">default</span></label><div class="input-suffix"><input type="number" id="b_efficiency" value="90"><span class="suf">%</span></div></div>
+        </div>
+        <div class="field" style="margin-top:14px;"><label><input type="checkbox" id="b_export_enabled" checked> Also export surplus to the grid (net metering)</label>
+          <span class="hint">Uncheck if this system won't be registered for net metering — surplus beyond the battery is then treated as curtailed, not saved.</span>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px;margin-top:30px;">Recommended system size</h3>
+      <div class="recommend-cards" id="recommendCards"></div>
+
+      <div class="field-grid" style="margin-top:26px;">
+        <div class="field span-2">
+          <label>Or enter your own capacity</label>
+          <div class="slider-row"><input type="range" id="s_capacity" min="10" max="2000" value="300"><span class="slider-val tnum" id="s_capacity_val">300 kWp</span></div>
+        </div>
+      </div>
+      <div id="roofWarning"></div>
+
+      <div class="wizard-nav"><button class="btn btn-secondary" data-back="2">Back</button><button class="btn btn-primary" data-next="4">Continue to investment</button></div>
+    </section>
+
+    <!-- STEP 4 : INVESTMENT -->
+    <section class="wizard-panel step-panel hidden" data-step="4">
+      <h2>Project cost &amp; financial assumptions</h2>
+      <p class="step-intro">Use a real EPC quotation if you have one — otherwise a placeholder CAPEX benchmark is applied per kWp.</p>
+      <div class="field-grid cols-3">
+        <div class="field"><label>CAPEX per kWp <span class="hint">panels, inverter, install</span> <span class="tagline-badge default">default</span></label><div class="input-suffix"><input type="number" id="i_capex_per_kwp" value="70000"><span class="suf">৳/kWp</span></div></div>
+        <div class="field hidden" id="batteryCostField"><label>Battery cost <span class="tagline-badge default">default</span></label><div class="input-suffix"><input type="number" id="i_battery_cost_per_kwh" value="35000"><span class="suf">৳/kWh</span></div></div>
+        <div class="field"><label>Total CAPEX <span class="hint">auto-calculated, or override</span></label><div class="input-suffix"><input type="number" id="i_capex_total"><span class="suf">৳</span></div></div>
+        <div class="field"><label><input type="checkbox" id="i_has_quote"> This CAPEX is from an actual EPC quotation</label></div>
+        <div class="field"><label>Annual O&amp;M</label><div class="input-suffix"><input type="number" step="0.1" id="i_opex_pct" value="1.0"><span class="suf">% of CAPEX</span></div></div>
+        <div class="field"><label>Electricity tariff escalation</label><div class="input-suffix"><input type="number" step="0.5" id="i_escalation" value="5"><span class="suf">%/yr</span></div></div>
+        <div class="field"><label>Export / net-metering credit rate <span class="hint">as % of energy tariff</span></label><div class="input-suffix"><input type="number" id="i_export_pct" value="80"><span class="suf">%</span></div></div>
+        <div class="field"><label>Discount rate <span class="hint">for NPV</span></label><div class="input-suffix"><input type="number" step="0.5" id="i_discount" value="10"><span class="suf">%</span></div></div>
+        <div class="field"><label>Analysis period</label><div class="input-suffix"><input type="number" id="i_years" value="25"><span class="suf">years</span></div></div>
+        <div class="field"><label>CO₂ grid emission factor <span class="tagline-badge default">default</span></label><div class="input-suffix"><input type="number" step="0.01" id="i_co2" value="0.68"><span class="suf">kg/kWh</span></div></div>
+      </div>
+      <div class="warn-box amber" style="margin-top:8px;">
+        <div>⚠</div>
+        <div><div class="wtitle">Net-metering treatment varies</div>Exported electricity is not necessarily credited at the same rate as imported electricity. Verify the applicable settlement rules for your connection with your utility / SREDA before relying on the export credit assumption above.</div>
+      </div>
+
+      <div class="hybrid-box">
+        <h4>Financing (optional) — directly compares your monthly savings against a monthly loan payment</h4>
+        <div class="field"><label><input type="checkbox" id="fin_enabled"> I'm financing this system rather than paying cash</label></div>
+        <div class="field-grid cols-3 hidden" id="financingFields" style="margin-top:16px;">
+          <div class="field"><label>Down payment</label><div class="input-suffix"><input type="number" id="fin_downpct" value="20"><span class="suf">%</span></div></div>
+          <div class="field"><label>Loan interest rate</label><div class="input-suffix"><input type="number" step="0.5" id="fin_rate" value="12"><span class="suf">%/yr</span></div></div>
+          <div class="field"><label>Loan tenure</label><div class="input-suffix"><input type="number" id="fin_years" value="5"><span class="suf">years</span></div></div>
+        </div>
+      </div>
+
+      <div class="wizard-nav"><button class="btn btn-secondary" data-back="3">Back</button><button class="btn btn-primary" id="btnCalculate">Calculate my solar ROI</button></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============================= RESULTS ============================= -->
+<div id="results" class="hidden">
+  <div class="results-hero">
+    <div class="wrap">
+      <div class="kicker" id="r_kicker">Your factory's solar opportunity</div>
+      <h2 id="r_headline">Estimated results for your factory</h2>
+      <div class="sysline">Recommended system: <b id="r_sys_kwp">— kWp</b> &nbsp;·&nbsp; <span id="r_sys_note" class="muted" style="color:#D8E5E0;"></span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="kpi-grid" id="kpiGrid"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="section-block" id="monthlySection">
+      <h3>Monthly savings vs. what you invest</h3>
+      <p class="section-sub">The direct answer to "how much will this save me every month compared with what I invest" — a month-by-month view rather than an annual average.</p>
+      <div class="chart-card"><div id="monthlyBillChart" class="svgchart"></div></div>
+      <div class="monthly-banner" id="monthlyBanner"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Electricity bill impact</h3>
+      <p class="section-sub">What replacing part of your grid electricity with solar does to your annual cost.</p>
+      <table class="compare">
+        <thead><tr><th>Metric</th><th>Before solar</th><th>After solar</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+      <div class="savings-banner"><span>You could save approximately</span><span class="big" id="bannerSavings">৳0</span><span>per year</span></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Solar generation</h3>
+      <p class="section-sub">Illustrative monthly generation pattern for Bangladesh — replace with a site irradiance study for precise seasonal figures.</p>
+      <div class="chart-card"><div id="genChart" class="svgchart"></div></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Where the electricity goes</h3>
+      <p class="section-sub" id="flowSectionSub">Solar generation split between what's used directly, what's stored in a battery, what's exported — plus how much grid electricity still remains.</p>
+      <div class="flow-viz" id="flowViz"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>25-year cash flow</h3>
+      <p class="section-sub" id="paybackNote"></p>
+      <div class="chart-card"><div id="cashChart" class="svgchart"></div></div>
+    </div>
+
+    <div class="section-block">
+      <h3>What if?</h3>
+      <p class="section-sub">Try a different system size, tariff or project cost and see the numbers move.</p>
+      <div class="whatif-grid">
+        <div class="whatif-controls">
+          <div class="field"><label>Solar capacity — <span class="tnum" id="wi_cap_val"></span></label><input type="range" id="wi_capacity"></div>
+          <div class="field"><label>Electricity tariff — <span class="tnum" id="wi_tariff_val"></span></label><input type="range" id="wi_tariff" min="70" max="130" value="100"></div>
+          <div class="field"><label>CAPEX per kWp — <span class="tnum" id="wi_capex_val"></span></label><input type="range" id="wi_capex" min="70" max="130" value="100"></div>
+          <button class="btn btn-secondary btn-sm" id="wi_reset">Reset to base case</button>
+        </div>
+        <div class="whatif-kpis" id="whatifKpis"></div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>Recommendation</h3>
+      <div class="recommend-text" id="recommendText"></div>
+      <div class="confidence-badge" id="confidenceBadge"></div>
+      <div class="confidence-list" id="confidenceList"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Warnings &amp; things to verify</h3>
+      <div class="warnings-list" id="warningsList"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Assumptions used</h3>
+      <p class="section-sub">Assumptions last updated: <b>September 2026</b>. Every figure below is either something you entered or a labelled placeholder.</p>
+      <div class="assumptions-list" id="assumList"></div>
+    </div>
+
+    <div class="section-block" style="border-bottom:none;">
+      <h3>Disclaimer</h3>
+      <div class="disclaimer-box">This calculator provides an estimate for preliminary investment analysis. Results depend on actual electricity tariffs, load profile, battery behaviour, solar irradiation, system design, project cost, equipment performance, maintenance, applicable net-metering rules, financing terms and other site-specific factors. Regulatory, tariff and export-credit assumptions should be verified with the applicable utility / SREDA / BERC before making an investment decision. This tool does not replace engineering design, electrical or structural assessment, legal or regulatory approval, professional financial advice, or a site-specific solar feasibility study.</div>
+      <div class="cta-row">
+        <button class="btn btn-dark" id="btnPrint">Print / save report as PDF</button>
+        <button class="btn btn-secondary" id="btnBackToWizard">Adjust my inputs</button>
+      </div>
+    </div>
+
+    <div class="lead-form">
+      <h3 id="leadHeading">Want a detailed solar feasibility report?</h3>
+      <p class="sub">Leave your details and a solar advisor can review your specific roof, load profile and quotation.</p>
+      <div id="leadFormBody">
+        <div class="lead-grid">
+          <input type="text" id="lead_name" placeholder="Name">
+          <input type="text" id="lead_company" placeholder="Company">
+          <input type="email" id="lead_email" placeholder="Email">
+          <input type="tel" id="lead_phone" placeholder="Phone">
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="btnLeadSubmit">Get my detailed solar report</button>
+          <button class="btn btn-secondary" style="background:transparent;border-color:rgba(255,255,255,0.3);color:#fff;" id="btnLeadSecondary">Request a feasibility assessment</button>
+        </div>
+      </div>
+      <div class="lead-thanks hidden" id="leadThanks">Thanks — this prototype doesn't send data anywhere yet, but in production this would route to your CRM / inbox with the calculated results attached.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer wrap" id="landingFooter">
+  <p>SolarROI Bangladesh is a decision-support estimate, not a substitute for a site-specific solar feasibility study, structural assessment, or professional financial advice. All figures are illustrative unless drawn from your own inputs.</p>
+</footer>
+
+<script>
+/* ======================================================================
+   ASSUMPTIONS / ADMIN LAYER
+   Kept separate from the calculation engine so every default is a single,
+   labelled, editable source of truth (mirrors the spec's "Admin/Assumptions
+   Layer" requirement — this MVP exposes it inline + via the header link
+   rather than as a full multi-user admin backend).
+====================================================================== */
+const ASSUMPTIONS = {
+  specificYield:      { value: 1450,  label:'Solar specific yield',      unit:'kWh/kWp/yr', note:'Illustrative net yield for a well-oriented Bangladesh rooftop, mid-2026 placeholder.' },
+  performanceDerate:  { value: 0,     label:'Additional derate',         unit:'%',           note:'Extra shading/soiling loss on top of the specific-yield default.' },
+  degradation:        { value: 0.5,   label:'Annual degradation',        unit:'%/yr',        note:'Typical crystalline-silicon module degradation.' },
+  areaPerKwp:         { value: 7,     label:'Roof area per kWp',         unit:'m²/kWp',      note:'Typical space requirement including walkways/tilt spacing.' },
+  tariff:             { value: 11.50, label:'Energy tariff',             unit:'৳/kWh',       note:'Rough illustrative industrial (MT/HT) tariff, mid-2026. Your bill overrides this.' },
+  capexPerKwp:         { value: 70000, label:'CAPEX benchmark',          unit:'৳/kWp',       note:'Illustrative turnkey C&I rooftop cost incl. installation, mid-2026 placeholder.' },
+  opexPct:             { value: 1.0,  label:'Annual O&M',                unit:'% of CAPEX',  note:'Typical O&M allowance for a maintained rooftop system.' },
+  escalation:          { value: 5,    label:'Tariff escalation',         unit:'%/yr',        note:'Illustrative ongoing annual increase — actual BD tariff moves have been larger and irregular.' },
+  exportCreditPct:     { value: 80,   label:'Export credit rate',        unit:'% of tariff', note:'Placeholder — Bangladesh net-metering credits work as accumulated units, not a guaranteed cash rate. Confirm exact treatment with your utility.' },
+  discountRate:        { value: 10,   label:'Discount rate',             unit:'%',           note:'Illustrative hurdle rate / WACC for NPV.' },
+  co2Factor:            { value: 0.68, label:'Grid emission factor',      unit:'kg CO₂/kWh',  note:'Illustrative Bangladesh grid average — verify against the latest published national factor.' },
+  analysisYears:        { value: 25,   label:'Analysis period',           unit:'years',       note:'Financial modelling horizon, not a guaranteed equipment lifetime.' },
+  residentialCapexPerKwp:{ value: 95000, label:'Residential CAPEX benchmark', unit:'৳/kWp',    note:'Illustrative small-system (grid-tied) turnkey cost, higher per kWp than a large factory system due to scale. Placeholder — get vendor quotes.' },
+  batteryCostPerKwh:     { value: 35000, label:'Battery cost benchmark',  unit:'৳/kWh usable', note:'Illustrative installed LFP battery cost for a hybrid system, mid-2026 placeholder based on regional pricing — no verified Bangladesh-specific figure. Confirm with a vendor quotation.' },
+  batteryDod:            { value: 90,   label:'Battery depth of discharge', unit:'%',          note:'Typical usable depth of discharge for an LFP battery.' },
+  batteryEfficiency:     { value: 90,   label:'Battery round-trip efficiency', unit:'%',        note:'Typical round-trip efficiency for a hybrid inverter + LFP battery.' },
+  hybridPremiumPerKwp:   { value: 8000, label:'Hybrid inverter premium',  unit:'৳/kWp',        note:'Illustrative extra cost of a hybrid-capable inverter over a standard grid-tie inverter.' }
+};
+/* Bangladesh residential (LT-A) slab tariff — illustrative, based on the June 2026 BERC-approved
+   tariff order. Rates and thresholds change with regulatory revisions; always confirm the current
+   bracket and exact figures against your DESCO/DPDC/NESCO/BPDB bill. */
+const RESIDENTIAL_SLABS = [
+  { upTo: 50,        rate: 4.63 },
+  { upTo: 75,        rate: 5.26 },
+  { upTo: 200,       rate: 8.50 },
+  { upTo: 300,       rate: 9.10 },
+  { upTo: 400,       rate: 9.62 },
+  { upTo: 600,       rate: 15.01 },
+  { upTo: Infinity,  rate: 17.35 }
+];
+
+/* ======================================================================
+   CALCULATION ENGINE — pure functions, no DOM access.
+   Verified against the spec's worked example (500 kWp / 1400 kWh/kWp/yr /
+   90% self-consumption / ৳12 tariff / ৳3 crore CAPEX -> ROI 24.2%, payback
+   ~4.13 yrs) before being wired into the UI.
+====================================================================== */
+const Calc = {
+  generation(capacityKwp, specificYield, extraDeratePct, degFactor) {
+    return capacityKwp * specificYield * (1 - extraDeratePct/100) * degFactor;
+  },
+  selfConsumption(generationKwh, annualConsumptionKwh, daytimeSharePct) {
+    const daytimeLoad = annualConsumptionKwh * (daytimeSharePct/100);
+    const selfConsumed = Math.min(generationKwh, daytimeLoad);
+    const exported = Math.max(0, generationKwh - selfConsumed);
+    return { selfConsumed, exported, daytimeLoad };
+  },
+  annualNetSavings({ selfConsumed, exported, tariff, exportRate, opex }) {
+    const energySavings = selfConsumed * tariff;
+    const exportBenefit = exported * exportRate;
+    const grossSavings = energySavings + exportBenefit;
+    const netSavings = grossSavings - opex;
+    return { energySavings, exportBenefit, grossSavings, netSavings };
+  },
+  roi(netSavings, capex) { return capex > 0 ? (netSavings / capex) * 100 : 0; },
+  payback(capex, netSavings) { return netSavings > 0 ? capex / netSavings : Infinity; },
+
+  cashFlow(inputs) {
+    const { capacityKwp, specificYield, extraDeratePct, degradationPct, annualConsumptionKwh,
+            daytimeSharePct, tariff, exportRatePctOfTariff, capex, opexPctYear1, escalationPct, years,
+            batteryThroughputKwh = 0, exportEnabled = true } = inputs;
+    const rows = [];
+    let cumulative = -capex;
+    let paybackYear = null;
+    for (let y = 1; y <= years; y++) {
+      const degFactor = Math.pow(1 - degradationPct/100, y - 1);
+      const genY = Calc.generation(capacityKwp, specificYield, extraDeratePct, degFactor);
+      const dayLoad = annualConsumptionKwh * (daytimeSharePct/100);
+      const nightLoad = annualConsumptionKwh - dayLoad;
+      const { totalSelf, exported } = Calc.selfConsumptionHybrid(genY, dayLoad, nightLoad, batteryThroughputKwh, exportEnabled);
+      const tariffY = tariff * Math.pow(1 + escalationPct/100, y - 1);
+      const exportRateY = tariffY * (exportRatePctOfTariff/100);
+      const opexY = (opexPctYear1/100) * capex; // O&M held as % of CAPEX, not escalated in MVP
+      const netY = totalSelf * tariffY + exported * exportRateY - opexY;
+      const prevCumulative = cumulative;
+      cumulative += netY;
+      if (paybackYear === null && cumulative >= 0 && netY > 0) {
+        const frac = (0 - prevCumulative) / netY;
+        paybackYear = (y - 1) + frac;
+      }
+      rows.push({ year:y, generation:genY, selfConsumed:totalSelf, exported, netCashFlow:netY, cumulative });
+    }
+    if (paybackYear === null) paybackYear = Infinity;
+    return { rows, paybackYear };
+  },
+  npv(rate, cashflows) { return cashflows.reduce((acc, cf, i) => acc + cf / Math.pow(1 + rate, i), 0); },
+  irr(cashflows) {
+    let low = -0.99, high = 8.0, val;
+    for (let i = 0; i < 100; i++) {
+      const mid = (low + high) / 2;
+      val = Calc.npv(mid, cashflows);
+      if (Math.abs(val) < 1) return mid;
+      if (val > 0) low = mid; else high = mid;
+    }
+    return (low + high) / 2;
+  },
+  co2Avoided(generationKwh, factorKgPerKwh) { return (generationKwh * factorKgPerKwh) / 1000; },
+
+  /* Bangladesh residential slab (tiered) bill — correctly values savings against the top
+     marginal slab first, rather than a single blended rate. unitsPerMonth in kWh. */
+  residentialSlabBill(unitsPerMonth) {
+    let remaining = Math.max(0, unitsPerMonth);
+    let prevCap = 0, bill = 0;
+    for (const slab of RESIDENTIAL_SLABS) {
+      const bandSize = slab.upTo - prevCap;
+      const unitsInBand = Math.min(remaining, bandSize);
+      if (unitsInBand > 0) bill += unitsInBand * slab.rate;
+      remaining -= unitsInBand;
+      prevCap = slab.upTo;
+      if (remaining <= 0) break;
+    }
+    const effectiveRate = unitsPerMonth > 0 ? bill / unitsPerMonth : 0;
+    return { bill, effectiveRate };
+  },
+
+  /* Battery-aware self-consumption: direct daytime match first, then battery serves evening/
+     night load up to its daily throughput, then export (if enabled) or curtailment. */
+  selfConsumptionHybrid(generationKwh, dayLoadKwh, nightLoadKwh, batteryThroughputKwh, exportEnabled) {
+    const directSelf = Math.min(generationKwh, dayLoadKwh);
+    const excess = Math.max(0, generationKwh - directSelf);
+    const batteryServed = Math.min(excess, nightLoadKwh, batteryThroughputKwh);
+    const afterBattery = excess - batteryServed;
+    const exported = exportEnabled ? afterBattery : 0;
+    const curtailed = exportEnabled ? 0 : afterBattery;
+    const gridImport = Math.max(0, dayLoadKwh - directSelf) + Math.max(0, nightLoadKwh - batteryServed);
+    return { directSelf, batteryServed, totalSelf: directSelf + batteryServed, exported, curtailed, gridImport };
+  },
+  batteryAnnualThroughput(batteryKwh, dodPct, roundTripEffPct) {
+    return batteryKwh * (dodPct/100) * (roundTripEffPct/100) * 365;
+  },
+
+  /* Standard amortizing loan payment (EMI) */
+  emi(principal, annualRatePct, years) {
+    if (principal <= 0) return 0;
+    const r = (annualRatePct/100) / 12;
+    const n = years * 12;
+    if (r === 0) return principal / n;
+    return principal * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
+  }
+};
+
+/* ======================================================================
+   STATE + HELPERS
+====================================================================== */
+const state = {
+  step: 1,
+  segment: 'factory',      // 'factory' | 'home'
+  systemType: 'gridtied',  // 'gridtied' | 'hybrid'
+  touched: { bill:false, tariff:false, roofArea:false, siteAssessment:false, quote:false },
+  selectedRecommendation: null,
+  whatif: { capacityPct:100, tariffPct:100, capexPct:100 }
+};
+
+function fmtNum(n, dp=0){ if(!isFinite(n)) return '—'; return Number(n).toLocaleString('en-US',{maximumFractionDigits:dp,minimumFractionDigits:dp}); }
+function fmtBDT(n){
+  if(!isFinite(n)) return '৳—';
+  const abs = Math.abs(n);
+  if (abs >= 1e7) return '৳' + (n/1e7).toFixed(2) + ' crore';
+  if (abs >= 1e5) return '৳' + (n/1e5).toFixed(1) + ' lakh';
+  return '৳' + fmtNum(n);
+}
+function fmtBDTplain(n){ return '৳' + fmtNum(n); }
+
+/* ======================================================================
+   DEPENDENCY-FREE SVG CHARTS — no external library, so the file has zero
+   network dependencies and can't break if a CDN is blocked or unreachable.
+   Renders grouped bars with an optional line overlay (on the same scale,
+   or its own right-hand scale when magnitudes differ a lot, e.g. annual
+   cash flow vs. cumulative cash flow).
+====================================================================== */
+function svgChart(containerEl, { labels, bars = [], lines = [], leftFormat = fmtNum, rightFormat = fmtNum }) {
+  const width = 900, height = 260;
+  const hasRightAxis = lines.some(l => !l.shareScale);
+  const padL = 58, padR = hasRightAxis ? 58 : 16, padT = 16, padB = 30;
+  const plotW = width - padL - padR, plotH = height - padT - padB;
+  const n = Math.max(1, labels.length);
+  const groupW = plotW / n;
+
+  let barMin = 0, barMax = 0;
+  bars.forEach(s => s.values.forEach(v => { if (isFinite(v)) { barMin = Math.min(barMin, v); barMax = Math.max(barMax, v); } }));
+  if (barMax === barMin) barMax = barMin + 1;
+
+  let lineMin = Infinity, lineMax = -Infinity;
+  lines.filter(l => !l.shareScale).forEach(s => s.values.forEach(v => { if (isFinite(v)) { lineMin = Math.min(lineMin, v); lineMax = Math.max(lineMax, v); } }));
+  if (!isFinite(lineMin)) { lineMin = 0; lineMax = 1; }
+  if (lineMax === lineMin) lineMax = lineMin + 1;
+  const linePad = (lineMax - lineMin) * 0.1;
+  lineMin -= linePad; lineMax += linePad;
+
+  const yBar = v => padT + plotH - ((v - barMin) / (barMax - barMin)) * plotH;
+  const yLine = v => padT + plotH - ((v - lineMin) / (lineMax - lineMin)) * plotH;
+  const zeroYBar = yBar(0);
+
+  let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH * i / 4;
+    const val = barMax - (barMax - barMin) * i / 4;
+    svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width-padR}" y2="${y.toFixed(1)}" stroke="#EEF1EE" stroke-width="1"/>`;
+    svg += `<text x="${padL-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#8B948F" font-family="Inter,sans-serif">${leftFormat(val)}</text>`;
+  }
+  if (hasRightAxis) {
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + plotH * i / 4;
+      const val = lineMax - (lineMax - lineMin) * i / 4;
+      svg += `<text x="${width-padR+8}" y="${(y+3.5).toFixed(1)}" text-anchor="start" font-size="10" fill="#8B948F" font-family="Inter,sans-serif">${rightFormat(val)}</text>`;
+    }
+  }
+  const barGap = groupW * 0.14;
+  const barsAreaW = Math.max(1, groupW - barGap * 2);
+  const barW = bars.length ? barsAreaW / bars.length : 0;
+  bars.forEach((s) => {
+    s.values.forEach((v, i) => {
+      const x = padL + i * groupW + barGap + bars.indexOf(s) * barW;
+      const y = Math.min(yBar(v), zeroYBar);
+      const h = Math.max(Math.abs(yBar(v) - zeroYBar), 0.5);
+      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(barW*0.84).toFixed(1)}" height="${h.toFixed(1)}" fill="${s.color}" rx="2"><title>${s.name}, ${labels[i]}: ${leftFormat(v)}</title></rect>`;
+    });
+  });
+  const skip = n > 18 ? 2 : (n > 13 ? 1 : 0);
+  labels.forEach((lab, i) => {
+    if (skip && i % (skip + 1) !== 0 && i !== n - 1) return;
+    const x = padL + i * groupW + groupW / 2;
+    svg += `<text x="${x.toFixed(1)}" y="${height-12}" text-anchor="middle" font-size="10" fill="#8B948F" font-family="Inter,sans-serif">${lab}</text>`;
+  });
+  lines.forEach(s => {
+    const mapY = s.shareScale ? yBar : yLine;
+    const pts = s.values.map((v, i) => `${(padL+i*groupW+groupW/2).toFixed(1)},${mapY(v).toFixed(1)}`).join(' ');
+    svg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.2" ${s.dashed ? 'stroke-dasharray="6,4"' : ''}/>`;
+    s.values.forEach((v,i) => { svg += `<circle cx="${(padL+i*groupW+groupW/2).toFixed(1)}" cy="${mapY(v).toFixed(1)}" r="2.4" fill="${s.color}"><title>${s.name}, ${labels[i]}: ${(s.shareScale?leftFormat:rightFormat)(v)}</title></circle>`; });
+  });
+  if (barMin < 0 && barMax > 0) {
+    svg += `<line x1="${padL}" y1="${zeroYBar.toFixed(1)}" x2="${width-padR}" y2="${zeroYBar.toFixed(1)}" stroke="#C4CBC4" stroke-width="1"/>`;
+  }
+  svg += `</svg>`;
+
+  const legendItems = [
+    ...bars.map(s => ({ name: s.name, color: s.color, line: false })),
+    ...lines.map(s => ({ name: s.name, color: s.color, line: true }))
+  ];
+  const legendHtml = legendItems.length > 1 ? `<div class="chart-legend">${legendItems.map(li =>
+    `<span class="li"><span class="sw ${li.line?'line':''}" style="background:${li.color};"></span>${li.name}</span>`
+  ).join('')}</div>` : '';
+
+  containerEl.innerHTML = legendHtml + svg;
+}
+function val(id){ const el = document.getElementById(id); if(!el) return null; if(el.type==='checkbox') return el.checked; return el.value; }
+function num(id, fallback=0){ const v = parseFloat(val(id)); return isNaN(v) ? fallback : v; }
+
+/* ======================================================================
+   WIZARD NAVIGATION
+====================================================================== */
+const STEP_LABELS = ['Property','Electricity','Solar','Investment','Results'];
+function renderProgress(){
+  const rail = document.getElementById('progressRail');
+  rail.innerHTML = '';
+  STEP_LABELS.forEach((label,i)=>{
+    const n = i+1;
+    const div = document.createElement('div');
+    div.className = 'progress-step' + (n < state.step ? ' done' : n === state.step ? ' active' : '');
+    div.innerHTML = `<div class="line"></div><div class="plabel"><span class="pnum">${n<state.step?'✓':n}</span>${label}</div>`;
+    rail.appendChild(div);
+  });
+}
+function showStep(n){
+  state.step = n;
+  document.querySelectorAll('.step-panel').forEach(p=>{
+    p.classList.toggle('hidden', parseInt(p.dataset.step) !== n);
+  });
+  renderProgress();
+  window.scrollTo({top: document.getElementById('wizard').offsetTop - 20, behavior:'smooth'});
+}
+document.querySelectorAll('[data-next]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if (btn.dataset.next === '4') syncCapexTotal();
+    if (btn.dataset.next === '3') refreshRecommendations();
+    showStep(parseInt(btn.dataset.next));
+  });
+});
+document.querySelectorAll('[data-back]').forEach(btn=>{
+  btn.addEventListener('click', ()=> showStep(parseInt(btn.dataset.back)));
+});
+document.getElementById('btnStart').addEventListener('click', ()=>{
+  document.getElementById('landing').classList.add('hidden');
+  document.getElementById('landingFooter').classList.add('hidden');
+  document.getElementById('wizard').classList.remove('hidden');
+  document.getElementById('btnRestart').classList.remove('hidden');
+  showStep(1);
+  refreshRecommendations();
+});
+document.getElementById('btnRestart').addEventListener('click', ()=>{
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('landing').classList.remove('hidden');
+  document.getElementById('landingFooter').classList.remove('hidden');
+  document.getElementById('wizard').classList.add('hidden');
+  document.getElementById('btnRestart').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+document.getElementById('btnBackToWizard').addEventListener('click', ()=>{
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('wizard').classList.remove('hidden');
+  showStep(4);
+});
+
+/* Track "touched" (user-provided vs default) fields for the confidence score */
+['e_bill','e_kwh'].forEach(id=> document.getElementById(id).addEventListener('input', ()=> state.touched.bill = true));
+document.getElementById('e_tariff').addEventListener('input', ()=> state.touched.tariff = true);
+document.getElementById('f_roof_area').addEventListener('input', ()=> state.touched.roofArea = true);
+document.getElementById('s_site_assessment').addEventListener('change', e=> state.touched.siteAssessment = e.target.checked);
+document.getElementById('i_has_quote').addEventListener('change', e=> state.touched.quote = e.target.checked);
+
+/* ======================================================================
+   SEGMENT (Factory vs Home/Apartment), SYSTEM TYPE (Grid-tied vs Hybrid)
+   and FINANCING toggles — these branch which fields are shown and which
+   billing/self-consumption model is used.
+====================================================================== */
+function applySegment(seg){
+  state.segment = seg;
+  document.querySelectorAll('.seg-card').forEach(c=> c.classList.toggle('selected', c.dataset.segment === seg));
+  document.querySelectorAll('.only-home').forEach(el=> el.classList.toggle('hidden', seg !== 'home'));
+  document.querySelectorAll('.only-factory').forEach(el=> el.classList.toggle('hidden', seg !== 'factory'));
+
+  const isHome = seg === 'home';
+  document.getElementById('step1Title').textContent = isHome ? 'Property information' : 'Factory information';
+  document.getElementById('step1Intro').textContent = isHome
+    ? "Tell us about the home or apartment. This shapes the load assumptions used later — you can leave anything unsure at its default."
+    : "Tell us about the facility. This shapes the load assumptions used later — you can leave anything unsure at its default.";
+  document.getElementById('f_name_label').textContent = isHome ? 'Property / your name' : 'Factory name';
+  document.getElementById('f_name').placeholder = isHome ? 'e.g. Rahman residence, Flat 4B' : 'e.g. Meridian Textiles Ltd.';
+  document.getElementById('roof_type_label').textContent = isHome ? 'Roof / balcony type' : 'Roof type';
+  document.getElementById('roof_area_label').innerHTML = isHome ? 'Available roof/balcony area <span class="hint">total, before usable %</span>' : 'Available roof area <span class="hint">total, before usable %</span>';
+  document.getElementById('usable_pct_label').innerHTML = isHome ? 'Usable area <span class="hint">after tanks, walkways, shading</span>' : 'Usable roof area <span class="hint">after obstructions, walkways</span>';
+  document.getElementById('step2Title').textContent = isHome ? 'Electricity bill' : 'Electricity bill';
+  document.getElementById('advBillingSummary').textContent = isHome ? 'Advanced billing details (meter charge, VAT)' : 'Advanced billing details (demand charge, fixed charges, VAT)';
+  document.getElementById('fixedChargeLabel').textContent = isHome ? 'Fixed monthly meter charge' : 'Fixed monthly charge';
+  document.getElementById('tariffWarnTitle').textContent = isHome ? 'Slab tariff assumptions are illustrative' : 'Tariff assumptions are illustrative';
+  document.getElementById('tariffWarnBody').textContent = isHome
+    ? "The residential slab thresholds and rates used here follow the June 2026 BERC order and may not match your exact utility/category. Confirm against your DESCO/DPDC/NESCO/BPDB bill before deciding."
+    : "Confirm your exact applicable tariff, demand charge and VAT treatment with your utility bill before making an investment decision.";
+  document.getElementById('step3Intro').textContent = isHome
+    ? "We'll size the system from your roof/balcony area and your household's daytime load. Pick a recommendation or enter your own capacity."
+    : "We'll size the system from your roof and your factory's daytime load. Pick a recommendation or enter your own capacity.";
+  document.getElementById('leadHeading').textContent = isHome ? 'Want a detailed home solar feasibility report?' : 'Want a detailed factory solar feasibility report?';
+
+  // Segment-appropriate CAPEX default (only if the user hasn't already overridden it)
+  const capexField = document.getElementById('i_capex_per_kwp');
+  if (!capexField.dataset.manual) {
+    capexField.value = isHome ? ASSUMPTIONS.residentialCapexPerKwp.value : ASSUMPTIONS.capexPerKwp.value;
+    syncCapexTotal();
+  }
+  // Segment-appropriate capacity slider range (homes run 1-20ish kWp, factories 10-2000+ kWp) —
+  // only if the user hasn't already dragged the slider or picked a recommendation card.
+  const capField = document.getElementById('s_capacity');
+  if (!capField.dataset.manual) {
+    if (isHome) { capField.min = 1; capField.step = 0.5; capField.max = 20; capField.value = 3; }
+    else { capField.min = 10; capField.step = 1; capField.max = 2000; capField.value = 300; }
+    document.getElementById('s_capacity_val').textContent = fmtNum(capField.value) + ' kWp';
+  }
+  refreshRecommendations();
+}
+document.getElementById('i_capex_per_kwp').addEventListener('input', (e)=>{ e.target.dataset.manual = '1'; });
+document.querySelectorAll('.seg-card').forEach(card=>{
+  card.addEventListener('click', ()=> applySegment(card.dataset.segment));
+});
+
+function applySystemType(type){
+  state.systemType = type;
+  document.querySelectorAll('#systemTypeToggle button').forEach(b=> b.classList.toggle('on', b.dataset.systype === type));
+  const isHybrid = type === 'hybrid';
+  document.getElementById('batteryFields').classList.toggle('hidden', !isHybrid);
+  document.getElementById('batteryCostField').classList.toggle('hidden', !isHybrid);
+  syncCapexTotal();
+  refreshRecommendations();
+}
+document.querySelectorAll('#systemTypeToggle button').forEach(btn=>{
+  btn.addEventListener('click', ()=> applySystemType(btn.dataset.systype));
+});
+
+document.getElementById('fin_enabled').addEventListener('change', (e)=>{
+  document.getElementById('financingFields').classList.toggle('hidden', !e.target.checked);
+});
+
+/* Shift pattern -> suggested daytime share */
+document.getElementById('f_shift').addEventListener('change', (e)=>{
+  const map = { day:82, both:60, night:15, '24h':45 };
+  const suggestion = map[e.target.value];
+  document.getElementById('s_daytime').value = suggestion;
+  document.getElementById('s_daytime_val').textContent = suggestion + '%';
+});
+/* Household daytime occupancy -> suggested daytime share (homes skew evening-heavy) */
+document.getElementById('h_occupancy').addEventListener('change', (e)=>{
+  const map = { out:25, mixed:40, home:60 };
+  const suggestion = map[e.target.value];
+  document.getElementById('s_daytime').value = suggestion;
+  document.getElementById('s_daytime_val').textContent = suggestion + '%';
+});
+
+/* Sliders */
+const daytimeSlider = document.getElementById('s_daytime');
+daytimeSlider.addEventListener('input', e=>{
+  document.getElementById('s_daytime_val').textContent = e.target.value + '%';
+  refreshRecommendations();
+});
+const capacitySlider = document.getElementById('s_capacity');
+capacitySlider.addEventListener('input', e=>{
+  document.getElementById('s_capacity_val').textContent = fmtNum(e.target.value) + ' kWp';
+  e.target.dataset.manual = '1';
+  state.selectedRecommendation = null;
+  document.querySelectorAll('.rec-card').forEach(c=>c.classList.remove('selected'));
+  checkRoofWarning();
+});
+
+function syncCapexTotal(){
+  const capacity = num('s_capacity');
+  const perKwp = num('i_capex_per_kwp');
+  const totalField = document.getElementById('i_capex_total');
+  let total = capacity * perKwp;
+  if (state.systemType === 'hybrid') {
+    total += capacity * ASSUMPTIONS.hybridPremiumPerKwp.value;
+    total += num('b_capacity', 0) * num('i_battery_cost_per_kwh', ASSUMPTIONS.batteryCostPerKwh.value);
+  }
+  if (!totalField.dataset.manual) totalField.value = Math.round(total);
+}
+document.getElementById('i_capex_per_kwp').addEventListener('input', syncCapexTotal);
+document.getElementById('i_capex_total').addEventListener('input', (e)=>{ e.target.dataset.manual = '1'; });
+document.getElementById('b_capacity').addEventListener('input', syncCapexTotal);
+document.getElementById('i_battery_cost_per_kwh').addEventListener('input', syncCapexTotal);
+
+/* ======================================================================
+   ROOF / RECOMMENDATION ENGINE
+====================================================================== */
+function inverseSlabUnits(targetBill){
+  let lo = 0, hi = 5000;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    const b = Calc.residentialSlabBill(mid).bill;
+    if (b > targetBill) hi = mid; else lo = mid;
+  }
+  return (lo + hi) / 2;
+}
+function annualConsumptionKwh(){
+  const kwh = num('e_kwh');
+  if (kwh > 0) return kwh * 12;
+  const bill = num('e_bill');
+  if (bill > 0) {
+    if (state.segment === 'home') return inverseSlabUnits(bill) * 12;
+    const tariff = num('e_tariff', ASSUMPTIONS.tariff.value);
+    if (tariff > 0) return (bill / tariff) * 12;
+  }
+  return state.segment === 'home' ? 6000 : 1000000; // sensible fallback so the wizard never divides by zero
+}
+function maxRoofCapacity(){
+  const area = num('f_roof_area');
+  const usablePct = num('f_usable_pct', 75);
+  const areaPerKwp = num('s_area_per_kwp', ASSUMPTIONS.areaPerKwp.value);
+  if (!area) return null;
+  const shareFactor = state.segment === 'home' ? (num('h_roof_share_pct', 100)/100) : 1;
+  return (area * usablePct/100 * shareFactor) / areaPerKwp;
+}
+function batteryThroughputKwh(){
+  if (state.systemType !== 'hybrid') return 0;
+  return Calc.batteryAnnualThroughput(
+    num('b_capacity', 0),
+    num('b_dod', ASSUMPTIONS.batteryDod.value),
+    num('b_efficiency', ASSUMPTIONS.batteryEfficiency.value)
+  );
+}
+function exportEnabled(){
+  if (state.systemType !== 'hybrid') return true;
+  const el = document.getElementById('b_export_enabled');
+  return el ? el.checked : true;
+}
+function effectiveYield(){
+  return num('s_yield', ASSUMPTIONS.specificYield.value) * (1 - num('s_extra_loss',0)/100);
+}
+function effectiveTariffEstimate(){
+  if (state.segment === 'home') {
+    const monthly = annualConsumptionKwh() / 12;
+    return Calc.residentialSlabBill(monthly).effectiveRate;
+  }
+  return num('e_tariff', ASSUMPTIONS.tariff.value);
+}
+function maxSelfConsumptionCapacity(){
+  const daytimePct = num('s_daytime', 60);
+  const consumption = annualConsumptionKwh();
+  const dayLoad = consumption * (daytimePct/100);
+  const nightLoad = consumption - dayLoad;
+  const battThroughput = batteryThroughputKwh();
+  const targetSelfUse = dayLoad + Math.min(nightLoad, battThroughput);
+  return targetSelfUse / effectiveYield();
+}
+function financiallyOptimalCapacity(roofCap){
+  const upper = roofCap || maxSelfConsumptionCapacity() * 1.6;
+  const tariff = effectiveTariffEstimate();
+  const exportPct = num('i_export_pct', ASSUMPTIONS.exportCreditPct.value);
+  const capexPerKwp = num('i_capex_per_kwp', state.segment==='home' ? ASSUMPTIONS.residentialCapexPerKwp.value : ASSUMPTIONS.capexPerKwp.value);
+  const opexPct = num('i_opex_pct', ASSUMPTIONS.opexPct.value);
+  const daytimePct = num('s_daytime', 60);
+  const consumption = annualConsumptionKwh();
+  const dayLoad = consumption * (daytimePct/100);
+  const nightLoad = consumption - dayLoad;
+  const battThroughput = batteryThroughputKwh();
+  const expEnabled = exportEnabled();
+  let best = { capacity: upper*0.5, roi: -Infinity };
+  for (let c = upper*0.1; c <= upper; c += upper/40) {
+    const gen = Calc.generation(c, effectiveYield(), 0, 1);
+    const { totalSelf, exported } = Calc.selfConsumptionHybrid(gen, dayLoad, nightLoad, battThroughput, expEnabled);
+    const capex = c * capexPerKwp;
+    const opex = (opexPct/100) * capex;
+    const { netSavings } = Calc.annualNetSavings({ selfConsumed: totalSelf, exported, tariff, exportRate: tariff*(exportPct/100), opex });
+    const roi = Calc.roi(netSavings, capex);
+    if (roi > best.roi) best = { capacity:c, roi };
+  }
+  return best.capacity;
+}
+function refreshRecommendations(){
+  const roofCap = maxRoofCapacity();
+  const selfConsCap = maxSelfConsumptionCapacity();
+  const optimalCap = financiallyOptimalCapacity(roofCap);
+  const options = [
+    { key:'roof', title:'Maximum roof', kwp: roofCap, desc: roofCap ? 'Uses your available usable roof area at maximum practical density.' : 'Enter a roof area to see this option.' },
+    { key:'selfcons', title:'Maximum self-consumption', kwp: Math.min(selfConsCap, roofCap || Infinity), desc: (state.systemType==='hybrid' ? "Sized so generation plus battery storage covers most of your day and evening load, minimizing excess export." : (state.segment==='home' ? "Sized to your household's daytime load so generation is mostly used onsite, minimizing excess export." : "Sized to your factory's daytime load so generation is mostly used onsite, minimizing excess export.")) },
+    { key:'optimal', title:'Financially optimal', kwp: Math.min(optimalCap, roofCap || Infinity), desc:'The capacity that maximizes estimated first-year ROI given your tariff, export rate and CAPEX.' }
+  ];
+  const container = document.getElementById('recommendCards');
+  container.innerHTML = '';
+  options.forEach(opt=>{
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'rec-card' + (state.selectedRecommendation === opt.key ? ' selected' : '');
+    const kwpText = opt.kwp && isFinite(opt.kwp) ? fmtNum(opt.kwp) + ' kWp' : '—';
+    card.innerHTML = `<div class="tag">${opt.title}</div><div class="kwp">${kwpText}</div><p>${opt.desc}</p>`;
+    card.addEventListener('click', ()=>{
+      if (!opt.kwp || !isFinite(opt.kwp)) return;
+      state.selectedRecommendation = opt.key;
+      capacitySlider.value = Math.round(opt.kwp);
+      capacitySlider.max = Math.max(state.segment==='home' ? 20 : 2000, Math.round(opt.kwp*1.5));
+      capacitySlider.dataset.manual = '1';
+      document.getElementById('s_capacity_val').textContent = fmtNum(opt.kwp) + ' kWp';
+      refreshRecommendations();
+      checkRoofWarning();
+    });
+    container.appendChild(card);
+  });
+  checkRoofWarning();
+}
+function checkRoofWarning(){
+  const roofCap = maxRoofCapacity();
+  const chosen = num('s_capacity');
+  const box = document.getElementById('roofWarning');
+  if (roofCap && chosen > roofCap * 1.02) {
+    box.innerHTML = `<div class="warn-box rust"><div>⚠</div><div><div class="wtitle">Roof area may limit this capacity</div>Your usable roof area supports approximately ${fmtNum(roofCap)} kWp. The selected ${fmtNum(chosen)} kWp may not fit — consider the "Maximum roof" recommendation or verify with a site survey.</div></div>`;
+  } else {
+    box.innerHTML = '';
+  }
+}
+
+/* ======================================================================
+   RESULTS PIPELINE
+====================================================================== */
+/* (chart instances no longer needed — svgChart() just overwrites container.innerHTML) */
+
+function gatherInputs(overrides={}){
+  const capacity = (overrides.capacityKwp !== undefined) ? overrides.capacityKwp : num('s_capacity');
+  const segment = state.segment;
+  const tariff = ((overrides.tariff !== undefined) ? overrides.tariff : (segment==='home' ? effectiveTariffEstimate() : num('e_tariff', ASSUMPTIONS.tariff.value)));
+  const defaultCapexPerKwp = segment==='home' ? ASSUMPTIONS.residentialCapexPerKwp.value : ASSUMPTIONS.capexPerKwp.value;
+  const capexPerKwp = (overrides.capexPerKwp !== undefined) ? overrides.capexPerKwp : num('i_capex_per_kwp', defaultCapexPerKwp);
+  const manualTotal = document.getElementById('i_capex_total').dataset.manual ? num('i_capex_total') : null;
+  const isHybrid = state.systemType === 'hybrid';
+  const battThroughput = isHybrid ? batteryThroughputKwh() : 0; // battery hardware is fixed regardless of the what-if capacity slider
+  const battCapex = isHybrid ? (num('b_capacity',0) * num('i_battery_cost_per_kwh', ASSUMPTIONS.batteryCostPerKwh.value)) + (capacity * ASSUMPTIONS.hybridPremiumPerKwp.value) : 0;
+  const capex = (overrides.capacityKwp !== undefined || overrides.capexPerKwp !== undefined || !manualTotal)
+    ? capacity * capexPerKwp + battCapex
+    : manualTotal;
+  return {
+    segment,
+    isHybrid,
+    capacityKwp: capacity,
+    specificYield: effectiveYield(),
+    extraDeratePct: 0,
+    degradationPct: num('s_degradation', ASSUMPTIONS.degradation.value),
+    annualConsumptionKwh: annualConsumptionKwh(),
+    daytimeSharePct: num('s_daytime', 60),
+    tariff: tariff,
+    exportRatePctOfTariff: num('i_export_pct', ASSUMPTIONS.exportCreditPct.value),
+    capex: capex,
+    opexPctYear1: num('i_opex_pct', ASSUMPTIONS.opexPct.value),
+    escalationPct: num('i_escalation', ASSUMPTIONS.escalation.value),
+    years: num('i_years', ASSUMPTIONS.analysisYears.value),
+    discountRate: num('i_discount', ASSUMPTIONS.discountRate.value),
+    vatPct: num('e_vat', 5),
+    fixedCharge: num('e_fixed', 0),
+    batteryKwh: num('b_capacity', 0),
+    batteryThroughputKwh: battThroughput,
+    exportEnabled: exportEnabled(),
+    financingEnabled: document.getElementById('fin_enabled').checked,
+    finDownPct: num('fin_downpct', 20),
+    finRatePct: num('fin_rate', 12),
+    finYears: num('fin_years', 5)
+  };
+}
+
+const MONTH_CONSUMPTION_WEIGHTS_HOME = [0.80,0.80,0.95,1.15,1.25,1.30,1.30,1.25,1.10,0.90,0.80,0.80];
+function computeMonthlySeries(inp, genY1){
+  const genSumW = MONTH_WEIGHTS.reduce((a,b)=>a+b,0);
+  const consWeights = inp.segment === 'home' ? MONTH_CONSUMPTION_WEIGHTS_HOME : Array(12).fill(1);
+  const consSumW = consWeights.reduce((a,b)=>a+b,0);
+  const exportRatePerKwh = inp.tariff * (inp.exportRatePctOfTariff/100);
+  const opexMonth = ((inp.opexPctYear1/100) * inp.capex) / 12;
+  const months = [];
+  for (let i = 0; i < 12; i++) {
+    const generation = genY1 * (MONTH_WEIGHTS[i]/genSumW);
+    const consumption = inp.annualConsumptionKwh * (consWeights[i]/consSumW);
+    const dayLoad = consumption * (inp.daytimeSharePct/100);
+    const nightLoad = consumption - dayLoad;
+    const sc = Calc.selfConsumptionHybrid(generation, dayLoad, nightLoad, inp.batteryThroughputKwh, inp.exportEnabled);
+    let billBeforeRaw, billAfterRaw;
+    if (inp.segment === 'home') {
+      billBeforeRaw = Calc.residentialSlabBill(consumption).bill;
+      billAfterRaw = Calc.residentialSlabBill(sc.gridImport).bill;
+    } else {
+      billBeforeRaw = consumption * inp.tariff;
+      billAfterRaw = sc.gridImport * inp.tariff;
+    }
+    const billBefore = billBeforeRaw * (1 + inp.vatPct/100) + inp.fixedCharge;
+    const exportBenefit = sc.exported * exportRatePerKwh;
+    const billAfter = billAfterRaw * (1 + inp.vatPct/100) + inp.fixedCharge - exportBenefit;
+    const netSavings = (billBefore - billAfter) - opexMonth;
+    months.push({ month:i, generation, consumption, dayLoad, nightLoad, ...sc, billBefore, billAfter, exportBenefit, netSavings });
+  }
+  return months;
+}
+
+function runCalculation(overrides={}){
+  const inp = gatherInputs(overrides);
+  const genY1 = Calc.generation(inp.capacityKwp, inp.specificYield, inp.extraDeratePct, 1);
+  const monthly = computeMonthlySeries(inp, genY1);
+
+  const sum = (key) => monthly.reduce((a,m)=>a+m[key], 0);
+  const sc = {
+    selfConsumed: sum('totalSelf'), directSelf: sum('directSelf'), batteryServed: sum('batteryServed'),
+    exported: sum('exported'), curtailed: sum('curtailed'), gridImport: sum('gridImport')
+  };
+  const billBefore = sum('billBefore');
+  const billAfter = sum('billAfter');
+  const opexY1 = (inp.opexPctYear1/100) * inp.capex;
+  const netSavingsAnnual = billBefore - billAfter;
+  const savings = { netSavings: netSavingsAnnual, grossSavings: netSavingsAnnual + opexY1 };
+  const roi = Calc.roi(savings.netSavings, inp.capex);
+  const payback = Calc.payback(inp.capex, savings.netSavings);
+
+  // Effective blended rate (post year-1) is what escalates through the 25-yr projection —
+  // this keeps the multi-year model tractable while starting from the accurate, slab-aware year-1 figure.
+  const effectiveRateForProjection = inp.annualConsumptionKwh > 0 ? billBefore / (1+inp.vatPct/100) / inp.annualConsumptionKwh : inp.tariff;
+  const cf = Calc.cashFlow({ ...inp, tariff: effectiveRateForProjection, batteryThroughputKwh: inp.batteryThroughputKwh, exportEnabled: inp.exportEnabled });
+  const flows = [-inp.capex, ...cf.rows.map(r=>r.netCashFlow)];
+  const npv = Calc.npv(inp.discountRate/100, flows);
+  const irr = Calc.irr(flows);
+  const lifetimeNet = cf.rows.reduce((a,r)=>a+r.netCashFlow,0) - inp.capex;
+  const gridImportBefore = inp.annualConsumptionKwh;
+  const gridImportAfter = sc.gridImport;
+  const co2 = Calc.co2Avoided(genY1, num('i_co2', ASSUMPTIONS.co2Factor.value));
+
+  // Financing: monthly EMI vs monthly savings, directly answering "how much does this save
+  // me monthly compared with what I invest".
+  const loanPrincipal = inp.financingEnabled ? inp.capex * (1 - inp.finDownPct/100) : 0;
+  const monthlyEmi = inp.financingEnabled ? Calc.emi(loanPrincipal, inp.finRatePct, inp.finYears) : 0;
+  const avgMonthlySavings = savings.netSavings / 12;
+  const netMonthlyCashImpact = avgMonthlySavings - monthlyEmi;
+  const monthsToPaybackCash = savings.netSavings > 0 ? (inp.capex / (savings.netSavings/12)) : Infinity;
+
+  return { inp, genY1, sc, opexY1, savings, roi, payback, cf, npv, irr, lifetimeNet, gridImportBefore, gridImportAfter,
+    billBefore, billAfter, co2, monthly, avgMonthlySavings, monthlyEmi, netMonthlyCashImpact, monthsToPaybackCash, loanPrincipal };
+}
+
+function computeWarnings(r){
+  const warnings = [];
+  const exportShare = r.genY1 > 0 ? r.sc.exported / r.genY1 : 0;
+  const who = r.inp.segment === 'home' ? 'household' : 'factory';
+  if (num('s_daytime',60) < 40 && exportShare > 0.3) {
+    warnings.push({ title:'Low daytime consumption', body:`Your ${who} consumes a relatively small share of its electricity during solar production hours, so a meaningful portion of generation may be exported${r.inp.isHybrid ? ' even with the battery' : ''}. A smaller system${r.inp.segment==='home'?' or a larger battery':''} may produce a better financial outcome — see the "Maximum self-consumption" recommendation.` });
+  }
+  if (exportShare > 0.35) {
+    warnings.push({ title:'Significant export share', body:`Approximately ${(exportShare*100).toFixed(0)}% of solar generation is estimated to be exported rather than self-consumed. Review the applicable net-metering settlement assumptions before proceeding, since export value is often lower than the retail tariff.` });
+  }
+  if (r.payback > 8) {
+    warnings.push({ title:'Payback exceeds 8 years', body:'At the current assumptions, estimated payback is longer than typical for this asset class. Review project CAPEX, system size and tariff assumptions, or consider a smaller, self-consumption-focused system.' });
+  }
+  const roofCap = maxRoofCapacity();
+  if (roofCap && r.inp.capacityKwp > roofCap*1.02) {
+    warnings.push({ title:'Roof area may be a constraint', body:`Available roof area supports approximately ${fmtNum(roofCap)} kWp, below the ${fmtNum(r.inp.capacityKwp)} kWp modelled here.` });
+  }
+  if (!state.touched.bill) {
+    warnings.push({ title:'Generic consumption assumption', body:'This estimate uses a generic consumption assumption because an actual electricity bill figure was not entered. Enter your real monthly bill or kWh for a materially more reliable estimate.' });
+  }
+  if (r.inp.segment === 'factory' && !state.touched.tariff) {
+    warnings.push({ title:'Illustrative tariff', body:'Electricity tariff is at the illustrative default. Replace it with the exact rate on your bill — industrial tariffs vary by utility, voltage level and category.' });
+  }
+  if (r.inp.segment === 'home') {
+    if (r.inp.exportEnabled) {
+      warnings.push({ title:'Confirm residential net-metering eligibility', body:'Residential net metering in Bangladesh has its own registration process, approved-equipment list and sanctioned-load rules, separate from the commercial/industrial scheme. Confirm eligibility and the exact export-credit treatment with your distribution utility (DESCO/DPDC/NESCO/BPDB) and SREDA before assuming export credit at the rate modelled here.' });
+    }
+    if (val('h_property_type') === 'apartment_building') {
+      warnings.push({ title:'Shared-roof consent needed', body:'A shared building roof typically needs sign-off from the building owner, management committee or other unit owners before installation, plus agreement on how the system and its savings are allocated across units.' });
+    }
+    if (r.inp.isHybrid && num('b_capacity',0) > 0) {
+      warnings.push({ title:'Battery replacement isn\'t modelled separately', body:'The 25-year cash flow applies your routine annual O&M rate to the full system cost, including the battery, but does not model a battery replacement event. A lithium battery is more likely to need replacing in a lump sum around year 8–12 — budget for that separately rather than assuming the O&M line covers it.' });
+    }
+  }
+  return warnings;
+}
+
+function computeConfidence(){
+  const checks = [
+    { label:'Actual monthly bill / consumption entered', ok: state.touched.bill },
+    { label:'Actual tariff entered', ok: state.touched.tariff },
+    { label:'Actual roof area entered', ok: state.touched.roofArea },
+    { label:'Real EPC quotation used for CAPEX', ok: state.touched.quote },
+    { label:'Site-specific solar yield assessment used', ok: state.touched.siteAssessment }
+  ];
+  const score = Math.round((checks.filter(c=>c.ok).length / checks.length) * 100);
+  const tier = score > 70 ? 'High' : score > 40 ? 'Medium' : 'Low';
+  return { checks, score, tier };
+}
+
+/* ---- Rendering ---- */
+function renderKpis(r){
+  const kpis = [
+    { k:'Recommended size', v: fmtNum(r.inp.capacityKwp)+' kWp' },
+    { k:'Avg. monthly savings', v: fmtBDT(r.avgMonthlySavings), pos:true },
+    { k:'Annual net savings', v: fmtBDT(r.savings.netSavings), pos:true },
+    { k:'Simple ROI', v: r.roi.toFixed(1)+'%', pos:true },
+    { k:'Payback period', v: isFinite(r.payback) ? r.payback.toFixed(1)+' yrs' : '—' },
+    { k:`${r.inp.years}-yr net benefit`, v: fmtBDT(r.lifetimeNet), pos:true },
+    { k:'IRR', v: (r.irr*100).toFixed(1)+'%' }
+  ];
+  document.getElementById('kpiGrid').innerHTML = kpis.map(x=>`<div class="kpi"><div class="k">${x.k}</div><div class="v ${x.pos?'pos':''} tnum">${x.v}</div></div>`).join('');
+}
+function renderCompare(r){
+  const consumerLabel = r.inp.segment==='home' ? 'household' : 'factory';
+  const rows = [
+    ['Annual electricity use (kWh)', fmtNum(r.inp.annualConsumptionKwh), fmtNum(r.inp.annualConsumptionKwh)],
+    ['Grid electricity (kWh)', fmtNum(r.gridImportBefore), fmtNum(r.gridImportAfter)],
+    ['Solar self-consumption (kWh)', '0', fmtNum(r.sc.selfConsumed)],
+    ['Solar export (kWh)', '0', fmtNum(r.sc.exported)],
+    ['Annual electricity cost', fmtBDTplain(r.billBefore), fmtBDTplain(r.billAfter)],
+  ];
+  document.getElementById('compareBody').innerHTML = rows.map(row=>`<tr><td>${row[0]}</td><td class="tnum">${row[1]}</td><td class="tnum">${row[2]}</td></tr>`).join('')
+    + `<tr><td>Annual savings</td><td>—</td><td class="delta tnum">${fmtBDTplain(r.billBefore-r.billAfter)}</td></tr>`;
+  document.getElementById('bannerSavings').textContent = fmtBDT(r.billBefore-r.billAfter);
+}
+function renderFlow(r){
+  const gen = r.genY1 || 1;
+  const directPct = r.sc.directSelf/gen*100;
+  const battPct = r.sc.batteryServed/gen*100;
+  const expPct = r.sc.exported/gen*100;
+  const curtPct = r.sc.curtailed/gen*100;
+  const consumerLabel = r.inp.segment==='home' ? "household's" : "factory's";
+  const consTotal = r.inp.annualConsumptionKwh || 1;
+  const consSelfPct = r.sc.selfConsumed/consTotal*100;
+  const consGridPct = 100-consSelfPct;
+  const seg = (pct,label,cls) => pct>10 ? `<div class="flow-seg ${cls}" style="width:${pct}%">${label} ${pct.toFixed(0)}%</div>` : (pct>0 ? `<div class="flow-seg ${cls}" style="width:${pct}%"></div>` : '');
+  document.getElementById('flowViz').innerHTML = `
+    <div class="flow-row">
+      <div class="flabel"><span class="fname">Solar generation → used directly / battery / exported${r.inp.exportEnabled?'':' / curtailed'}</span><span class="fval">${fmtNum(r.genY1)} kWh/yr</span></div>
+      <div class="flow-bar">${seg(directPct,'Direct use','self')}${r.inp.isHybrid?seg(battPct,'Battery','battery'):''}${seg(expPct,'Exported','export')}${curtPct>0?seg(curtPct,'Curtailed','grid'):''}</div>
+    </div>
+    <div class="flow-row">
+      <div class="flabel"><span class="fname">${consumerLabel[0].toUpperCase()+consumerLabel.slice(1)} consumption → solar vs grid</span><span class="fval">${fmtNum(r.inp.annualConsumptionKwh)} kWh/yr</span></div>
+      <div class="flow-bar"><div class="flow-seg self" style="width:${consSelfPct}%">${consSelfPct>12?'From solar '+consSelfPct.toFixed(0)+'%':''}</div><div class="flow-seg grid" style="width:${consGridPct}%">${consGridPct>12?'From grid '+consGridPct.toFixed(0)+'%':''}</div></div>
+    </div>`;
+}
+const MONTH_WEIGHTS = [0.95,1.05,1.15,1.15,1.05,0.85,0.75,0.80,0.90,1.00,1.00,0.95];
+const MONTH_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function renderGenChart(r){
+  const sumW = MONTH_WEIGHTS.reduce((a,b)=>a+b,0);
+  const monthly = MONTH_WEIGHTS.map(w => (r.genY1 * w/sumW));
+  svgChart(document.getElementById('genChart'), {
+    labels: MONTH_LABELS,
+    bars: [{ name:'Estimated generation (kWh)', color:'#1F5347', values: monthly }],
+    leftFormat: v => fmtNum(v)
+  });
+}
+function renderCashChart(r){
+  const labels = r.cf.rows.map(row=>'Y'+row.year);
+  const net = r.cf.rows.map(row=>Math.round(row.netCashFlow));
+  const cum = r.cf.rows.map(row=>Math.round(row.cumulative));
+  svgChart(document.getElementById('cashChart'), {
+    labels,
+    bars: [{ name:'Annual net cash flow', color:'#E2A238', values: net }],
+    lines: [{ name:'Cumulative cash flow', color:'#0F2B27', values: cum, dashed:false, shareScale:false }],
+    leftFormat: v => fmtBDT(v),
+    rightFormat: v => fmtBDT(v)
+  });
+  const pb = r.payback;
+  document.getElementById('paybackNote').textContent = isFinite(pb)
+    ? `At these assumptions, the investment is recovered in approximately Year ${pb.toFixed(1)}.`
+    : `At these assumptions, the modelled net cash flow does not recover the investment within the analysis period — review CAPEX, tariff and self-consumption assumptions.`;
+}
+function renderAssumptions(r){
+  const rows = [
+    ['Specific yield used', fmtNum(r.inp.specificYield)+' kWh/kWp/yr', state.touched.siteAssessment],
+    ['Tariff used', '৳'+r.inp.tariff.toFixed(2)+'/kWh', state.touched.tariff],
+    ['Daytime consumption share', r.inp.daytimeSharePct+'%', false],
+    ['Degradation', r.inp.degradationPct+'%/yr', false],
+    ['Tariff escalation', r.inp.escalationPct+'%/yr', false],
+    ['Export credit rate', num('i_export_pct')+'% of tariff', false],
+    ['CAPEX', fmtBDTplain(r.inp.capex)+' ('+fmtNum(r.inp.capex/r.inp.capacityKwp)+' ৳/kWp)', state.touched.quote],
+    ['O&M', r.inp.opexPctYear1+'% of CAPEX / yr', false],
+    ['Discount rate', r.inp.discountRate+'%', false],
+    ['Analysis period', r.inp.years+' years', false],
+  ];
+  document.getElementById('assumList').innerHTML = rows.map(([n,v,userSet])=>
+    `<div class="assum-row"><span class="an">${n}</span><span class="av">${v}<span class="tagline-badge ${userSet?'user':'default'}">${userSet?'your input':'default'}</span></span></div>`
+  ).join('');
+}
+function renderRecommendation(r){
+  const scPct = r.genY1>0 ? (r.sc.selfConsumed/r.genY1*100) : 0;
+  document.getElementById('recommendText').innerHTML =
+    `Based on the electricity data, roof area and cost assumptions provided, a <b>${fmtNum(r.inp.capacityKwp)} kWp</b> rooftop system is estimated to deliver <b>${fmtBDT(r.savings.netSavings)}</b> in net annual savings, with an estimated payback of <b>${isFinite(r.payback)?r.payback.toFixed(1)+' years':'beyond the analysis period'}</b> and a first-year ROI of <b>${r.roi.toFixed(1)}%</b>. The model estimates that approximately <b>${scPct.toFixed(0)}%</b> of solar generation would be consumed onsite. These are estimates based on the assumptions shown below, not a guarantee of actual savings — accuracy improves with your real electricity bills, roof survey and an EPC quotation.`;
+  const conf = computeConfidence();
+  document.getElementById('confidenceBadge').className = 'confidence-badge ' + conf.tier;
+  document.getElementById('confidenceBadge').textContent = `Analysis confidence: ${conf.score}% (${conf.tier})`;
+  document.getElementById('confidenceList').innerHTML = conf.checks.map(c=>`<div class="${c.ok?'yes':'no'}">${c.ok?'✓':'○'} ${c.label}</div>`).join('');
+}
+function renderWarnings(r){
+  const warnings = computeWarnings(r);
+  document.getElementById('warningsList').innerHTML = warnings.length
+    ? warnings.map(w=>`<div class="warn-box rust"><div>⚠</div><div><div class="wtitle">${w.title}</div>${w.body}</div></div>`).join('')
+    : `<div class="warn-box amber"><div>✓</div><div>No structural warnings were triggered by the current inputs — the illustrative-assumption disclaimer below still applies.</div></div>`;
+}
+function renderHero(r){
+  const isHome = r.inp.segment === 'home';
+  const name = val('f_name') || (isHome ? 'your home' : 'your factory');
+  document.getElementById('r_kicker').textContent = isHome ? "Your property's solar opportunity" : "Your factory's solar opportunity";
+  document.getElementById('r_headline').textContent = `Estimated solar opportunity for ${name}`;
+  document.getElementById('r_sys_kwp').textContent = fmtNum(r.inp.capacityKwp) + ' kWp' + (r.inp.isHybrid ? ` + ${fmtNum(r.inp.batteryKwh)} kWh battery` : '');
+  document.getElementById('r_sys_note').textContent = `≈ ${fmtNum(r.genY1)} kWh/yr generation · CO₂ avoided ≈ ${fmtNum(r.co2)} tonnes/yr`;
+}
+
+/* ---- Monthly savings vs. what you invest (the direct answer to the headline question) ---- */
+/* (no separate chart-instance handle needed — see svgChart() above) */
+function renderMonthlyBlock(r){
+  const labels = MONTH_LABELS;
+  const before = r.monthly.map(m=>Math.round(m.billBefore));
+  const after = r.monthly.map(m=>Math.round(m.billAfter));
+  const bars = [
+    { name:'Bill before solar', color:'#C4CBC4', values: before },
+    { name:'Bill after solar', color:'#1F5347', values: after }
+  ];
+  const lines = [];
+  if (r.inp.financingEnabled) {
+    lines.push({ name:'Estimated loan payment (EMI)', color:'#B97F1F', values: Array(12).fill(Math.round(r.monthlyEmi)), dashed:true, shareScale:true });
+  }
+  svgChart(document.getElementById('monthlyBillChart'), { labels, bars, lines, leftFormat: v => fmtBDT(v) });
+
+  const rows = [
+    ['Average monthly bill — before solar', fmtBDTplain(Math.round(r.billBefore/12)), ''],
+    ['Average monthly bill — after solar', fmtBDTplain(Math.round(r.billAfter/12)), ''],
+    ['Average monthly savings', fmtBDTplain(Math.round(r.avgMonthlySavings)), 'pos']
+  ];
+  let note = 'Monthly figures are seasonal averages across a modelled year — your actual bill will vary month to month, and more in the first year while generation is at its rated output.';
+  if (r.inp.financingEnabled) {
+    rows.push(['Estimated loan payment (EMI)', '−' + fmtBDTplain(Math.round(r.monthlyEmi)), '']);
+    rows.push(['Net monthly cash impact', (r.netMonthlyCashImpact>=0?'+':'−') + fmtBDTplain(Math.round(Math.abs(r.netMonthlyCashImpact))), r.netMonthlyCashImpact>=0?'pos':'neg']);
+    note += ` Based on financing ${fmtBDTplain(Math.round(r.loanPrincipal))} (after a ${r.inp.finDownPct}% down payment) over ${r.inp.finYears} years at ${r.inp.finRatePct}%/yr — an amortizing-loan estimate, not a lender's offer. ${r.netMonthlyCashImpact>=0 ? "At these assumptions, the modelled bill savings cover the loan payment." : "At these assumptions, the modelled bill savings do not fully cover the loan payment — the difference would need to come from your own budget."}`;
+  } else {
+    note += ' This assumes a cash purchase. Turn on financing in the Investment step to compare your monthly savings against an estimated loan payment.';
+  }
+  document.getElementById('monthlyBanner').innerHTML = rows.map(([label,value,cls])=>
+    `<div class="mb-row"><span class="mb-label">${label}</span><span class="mb-value ${cls} tnum">${value}</span></div>`
+  ).join('') + `<div class="mb-note">${note}</div>`;
+}
+
+function renderAll(){
+  const r = runCalculation();
+  // Each section renders independently — if one throws (a future bug, a browser quirk,
+  // whatever), it's logged to the console and skipped rather than blanking the whole
+  // results page, which is what happened when a single Chart.js call failed before.
+  const safe = (fn, label) => { try { fn(r); } catch (err) { console.error('Render failed: ' + label, err); } };
+  safe(renderHero, 'hero');
+  safe(renderKpis, 'kpis');
+  safe(renderMonthlyBlock, 'monthly block');
+  safe(renderCompare, 'compare table');
+  safe(renderFlow, 'flow viz');
+  safe(renderGenChart, 'generation chart');
+  safe(renderCashChart, 'cash flow chart');
+  safe(renderAssumptions, 'assumptions');
+  safe(renderRecommendation, 'recommendation');
+  safe(renderWarnings, 'warnings');
+  safe(setupWhatIf, 'what-if simulator');
+  return r;
+}
+
+/* ---- What-if simulator ---- */
+function setupWhatIf(baseR){
+  const capSlider = document.getElementById('wi_capacity');
+  const base = baseR.inp.capacityKwp;
+  const smallScale = base < 20; // home-scale systems need a much finer floor/step than factory-scale
+  capSlider.min = smallScale ? Math.round(Math.max(0.5, base*0.3)*10)/10 : Math.max(10, Math.round(base*0.3));
+  capSlider.max = smallScale ? Math.round(base*1.8*10)/10 : Math.round(base*1.8);
+  capSlider.step = smallScale ? 0.5 : 1;
+  capSlider.value = base;
+  const update = ()=>{
+    const capacityKwp = parseFloat(capSlider.value);
+    const tariffPct = parseFloat(document.getElementById('wi_tariff').value);
+    const capexPct = parseFloat(document.getElementById('wi_capex').value);
+    document.getElementById('wi_cap_val').textContent = fmtNum(capacityKwp)+' kWp';
+    document.getElementById('wi_tariff_val').textContent = tariffPct+'% of base';
+    document.getElementById('wi_capex_val').textContent = capexPct+'% of base';
+    const r2 = runCalculation({
+      capacityKwp,
+      tariff: baseR.inp.tariff * (tariffPct/100),
+      capexPerKwp: (baseR.inp.capex/baseR.inp.capacityKwp) * (capexPct/100)
+    });
+    document.getElementById('whatifKpis').innerHTML = [
+      ['Annual net savings', fmtBDT(r2.savings.netSavings)],
+      ['ROI', r2.roi.toFixed(1)+'%'],
+      ['Payback', isFinite(r2.payback)?r2.payback.toFixed(1)+' yrs':'—'],
+      ['NPV', fmtBDT(r2.npv)]
+    ].map(([k,v])=>`<div class="kpi"><div class="k">${k}</div><div class="v tnum">${v}</div></div>`).join('');
+  };
+  capSlider.oninput = update;
+  document.getElementById('wi_tariff').oninput = update;
+  document.getElementById('wi_capex').oninput = update;
+  document.getElementById('wi_reset').onclick = ()=>{
+    capSlider.value = base;
+    document.getElementById('wi_tariff').value = 100;
+    document.getElementById('wi_capex').value = 100;
+    update();
+  };
+  update();
+}
+
+document.getElementById('btnCalculate').addEventListener('click', ()=>{
+  document.getElementById('wizard').classList.add('hidden');
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.remove('hidden');
+  renderAll();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+document.getElementById('btnPrint').addEventListener('click', ()=> window.print());
+
+/* Lead form (client-side only in this prototype — no backend wired up) */
+function leadSubmit(){
+  document.getElementById('leadFormBody').classList.add('hidden');
+  document.getElementById('leadThanks').classList.remove('hidden');
+}
+document.getElementById('btnLeadSubmit').addEventListener('click', leadSubmit);
+document.getElementById('btnLeadSecondary').addEventListener('click', leadSubmit);
+
+/* Assumptions layer modal (simple inline reveal using native prompt-free panel) */
+document.getElementById('btnAssumptions').addEventListener('click', ()=>{
+  const lines = Object.values(ASSUMPTIONS).map(a=>`• ${a.label}: ${a.value} ${a.unit} — ${a.note}`).join('\n');
+  alert('Assumptions layer (defaults shown throughout the calculator)\nLast updated: September 2026\n\n' + lines + '\n\nRegulatory/tariff assumptions should be verified with the applicable utility / SREDA / BERC rules before making an investment decision.');
+});
+
+/* init */
+renderProgress();
+</script>
+</body>
+</html>
